@@ -11,6 +11,12 @@
 >   thunk（AMS2 0x141B91CA4、AVX 0x141B5C5C4）；P4_CALL2 上下文逐字节一致，P4_CALL1
 >   仅邻近另一条 call 的相对位移变化。两处 P4 调用点相距 0xEEE（与旧版一致）。
 > - 新 `.zh2` RVA = 新版 SizeOfImage：AMS2 **0x2F25000**、AVX **0x2EF4000**（均在原 `.bind` 之后）。
+> - **V4.4.1 修订（2026-12-19）**：两处钩子不再直跳共享例程，而是先经 `.zh2` 的入口跳板
+>   `GLYPH_ENTRY`（`ZH2_VA+0x230`：`mov r10d,1`）与 `MEASURE_ENTRY`（`ZH2_VA+0x240`：
+>   `xor r10d,r10d`），共享例程按 `r10d` 判别调用路径，**不依赖 rdi/edi 的 bit31**。
+>   原因：E85C4E 入口的 rdi 是字形记录指针，其低 32 位 bit31 不保证为 1；旧判别会在
+>   指针 bit31=0 时误走 GetGlyph 路径，用错栈帧恢复（`add rsp,0x40` vs `0x20`），存在崩溃隐患。
+>   当前修订 exe 的 SHA256 见下方两张表（AMS2 `657A6711…`、AVX `C42F4245…`）。
 > - ⚠ 判断版本请用 SHA256（`checksums.txt` 有原始哈希）；不要只比文件大小或时间戳。
 > - 历史：2026-09-18 版相对 09-12 版是整体平移（AMS2 +0x150 / AVX +0x140）；09-12 版相对
 >   1.6.9.91 是 AMS2 +0x5780 / AVX +0x56B0。
@@ -20,41 +26,41 @@
 | 项目 | 2026-12-18 地址 | 说明 |
 |---|---|---|
 | GetGlyph | 0x140E9D590 | 字形查询主函数 |
-| glyph-fb 钩子 | 0x140E9D611 | 原字节 `74 0A 0F B7 D7` → `E9` 共享例程 |
+| glyph-fb 钩子 | 0x140E9D611 | 原字节 `74 0A 0F B7 D7` → `E9` GLYPH_ENTRY（0x142F25230，置 r10d=1） |
 | GetGlyph 尾声 / ret0 | 0x140E9D61F / 0x140E9D61D | |
 | E85C10（测量回退） | 0x140E9DA60 | 返回可渲染该字形的字体对象 |
-| E85C10 钩子 | 0x140E9DA9E | 原字节 `48 85 C9 74 12` → `E9` 共享例程 |
+| E85C10 钩子 | 0x140E9DA9E | 原字节 `48 85 C9 74 12` → `E9` MEASURE_ENTRY（0x142F25240，r10d=0） |
 | E85C10 递归 / ret0 | 0x140E9DAA3 / 0x140E9DAB5 | |
 | fb-store 钩子 | 0x140F0F492 | 原字节 `49 89 85 58 03 00 00` → `E9` stub + 2 NOP |
 | fb-store 续 | 0x140F0F499 | `lock inc [rax+0x10]` |
 | P4 缓存 strcmp | 0x140F0E4B1 | → `E8` P4 helper（原目标 strcmp thunk 0x141B91CA4） |
 | P4 槽位 strcmp | 0x140F0F39F | → `E8` P4 helper（原目标 strcmp thunk 0x141B91CA4） |
-| .zh2 段 | RVA 0x2F25000（0x800 字节） | shared@+0、stub@+0x80、**P4@+0x100**、slots@+0x300 |
+| .zh2 段 | RVA 0x2F25000（0x800 字节） | shared@+0、stub@+0x80、**P4@+0x100**、GLYPH_ENTRY@+0x230、MEASURE_ENTRY@+0x240、slots@+0x300 |
 | 字体 size 字段 | obj+0x44 | 实测：12px=19、17px=25、31px=44（行高类指标） |
 | 亚洲回退字段 | obj+0x358 | 游戏自己的关联；空时走共享例程 |
 
 原始 43,256,904 → 补丁后 43,259,392 字节（SizeOfImage 0x2F25000 → 0x2F26000）。
 原始 SHA256 `E2F959D1558DF84F461C76F5E6807B358A25B18EA571F6DE2A11CCFE4F093970`；
-补丁后 SHA256 `8235B49902744DC38378F12865A5308AD97D3CD49016A6CAD82F6214EC0DB2F5`。
+补丁后 SHA256（V4.4.1 当前）`657A6711BE1D9C3C66ABCE80378180DCAAF50E7630B232640FD46E0AFDBE50FB`。
 
 ## AMS2AVX.exe（AVX 版，Steam 实际启动的）
 
 | 项目 | 2026-12-18 地址 |
 |---|---|
 | GetGlyph | 0x140E95720 |
-| glyph-fb 钩子 | 0x140E957A1（`74 0A 0F B7 D7`）|
+| glyph-fb 钩子 | 0x140E957A1（`74 0A 0F B7 D7`）→ `E9` GLYPH_ENTRY（0x142EF4230，置 r10d=1） |
 | GetGlyph 尾声 / ret0 | 0x140E957AF / 0x140E957AD |
-| E85C10 | 0x140E95BF0；钩子 0x140E95C2E（`48 85 C9 74 12`）|
+| E85C10 | 0x140E95BF0；钩子 0x140E95C2E（`48 85 C9 74 12`）→ `E9` MEASURE_ENTRY（0x142EF4240，r10d=0） |
 | E85C10 递归 / ret0 | 0x140E95C33 / 0x140E95C45 |
 | fb-store 钩子 | 0x140F07422（`49 89 85 58 03 00 00`）；续 0x140F07429 |
 | P4 缓存 strcmp | 0x140F06441（原目标 strcmp thunk 0x141B5C5C4） |
 | P4 槽位 strcmp | 0x140F0732F（原目标 strcmp thunk 0x141B5C5C4） |
-| .zh2 段 | RVA 0x2EF4000（0x800 字节），布局同上 |
+| .zh2 段 | RVA 0x2EF4000（0x800 字节），布局同上（GLYPH_ENTRY 0x142EF4230 / MEASURE_ENTRY 0x142EF4240） |
 | 启动引导器 | AMS2.exe 检测 CPU 支持 AVX 即转启 AMS2AVX.exe 并退出 |
 
 原始 43,051,592 → 补丁后 43,054,080 字节（SizeOfImage 0x2EF4000 → 0x2EF5000）。
 原始 SHA256 `42E6D5263F8D0E039AE0D5A82D8B5D343BCFD2596AE7C215A373125842FB0ACE`；
-补丁后 SHA256 `6B033D6CE8D63A131AB15FE4270DFF3FAF39EF22C25323BC5C6D90564F8E4A01`。
+补丁后 SHA256（V4.4.1 当前）`C42F424510E751BF90B6332FB42ABC8740CE5E893C287B589665ECB58DD33DD3`。
 
 ## 与旧版 V4 的差异（P4 helper 位置）
 
@@ -65,21 +71,29 @@
 `.zh2` 段（段大小 0x400 → 0x800，slots 由 +0x0C0 移到 +0x300），不再需要 .text VSize 修补。
 两个 exe 现在使用同一套 `.zh2` 布局。
 
-## 共享例程逻辑（两个版本相同）
+## 共享例程逻辑（两个版本相同，V4.4.1 入口标记版）
 
 ```
-入口：rbx=字体, rcx=[rbx+0x358]（游戏自带关联）, rdi=字形码或字形记录
+入口跳板（.zh2，V4.4.1 起）：
+  GLYPH_ENTRY   @ZH2_VA+0x230: mov r10d,1        ; jmp shared   （来自 glyph-fb 钩子）
+  MEASURE_ENTRY @ZH2_VA+0x240: xor r10d,r10d     ; jmp shared   （来自 E85C4E 钩子）
+r10 是易失寄存器，且这两个钩子之后原代码都不再使用它；不要从 rdi/edi 的位值猜入口。
+
+共享例程入口：rbx=字体, rcx=[rbx+0x358]（游戏自带关联）, rdi=字形码或字形记录, r10d=入口标记
   test rcx,rcx ; jnz done            ; 有关联直接用
   tier = f([rbx+0x44]): ≤0x17→0, ≤0x20→1, else 2
   rcx = slots[tier] ; 为空则回退 slots[1] → slots[2]
 done:
   cmp rcx,rbx ; je ret0              ; 防递归（中文字体自身查自身）
   test rcx,rcx ; jz ret0
-  test edi,edi ; js 测量路径          ; 记录指针 bit31 置位 vs 字形码
+  test r10d,r10d ; jz 测量路径        ; 0=MEASURE_ENTRY，非 0=GLYPH_ENTRY
   渲染路径: movzx edx,di; call GetGlyph; jmp GetGlyph尾声
   测量路径: jmp E85C10递归点
-ret0: 按入口分别 jmp 到原版返回 0 路径
+ret0: 按 r10d 标记分别 jmp 到原版返回 0 路径
 ```
+
+> V4.4 初版曾用 `test edi,edi ; js` 区分入口，这是错的：E85C4E 入口的 edi 是记录指针而非
+> 形状码，bit31 可能为 0，会误走 GetGlyph 分支并用错栈帧恢复。V4.4.1 已改为入口跳板标记。
 
 ## 重新定位（游戏更新后）
 

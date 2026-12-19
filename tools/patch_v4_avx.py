@@ -21,10 +21,15 @@ AVX addresses (2026-12-18 版 v1.7.0.24.3539；相对 09-12 版非统一平移�
   P4 slot strcmp      0x140F0732F
 
 New .zh2 section @ RVA 0x2EF4000 (right after .bind end), 0x800 bytes:
-  +0x000 shared routine (87 B)
+  +0x000 shared routine (107 B)
   +0x080 stub (49 B)
   +0x100 P4 variant-tolerant strcmp helper (303 B)
+  +0x230 GLYPH_ENTRY trampoline (mov r10d,1 ; jmp shared)
+  +0x240 MEASURE_ENTRY trampoline (xor r10d,r10d ; jmp shared)
   +0x300 slots[3] (24 B)
+
+The two hook trampolines tag the caller path in r10d (volatile); shared never
+infers the path from rdi/edi bits (at E85C4E rdi is a glyph-record pointer).
 
 Run with the game CLOSED.
 """
@@ -47,6 +52,8 @@ ZH2_RAWSIZE = 0x800
 SHARED_VA = ZH2_VA + 0x000
 STUB_VA = ZH2_VA + 0x080
 P4_VA = ZH2_VA + 0x100
+GLYPH_ENTRY_VA = ZH2_VA + 0x230
+MEASURE_ENTRY_VA = ZH2_VA + 0x240
 SLOTS_VA = ZH2_VA + 0x300
 
 # 2026-12-18 更新版（v1.7.0.24.3539，AMS2AVX.exe 43,051,592 字节）：非统一平移
@@ -113,16 +120,16 @@ def build_shared():
     je1 = len(o); o += b"\x74\x00"
     o += bytes.fromhex("48 85 C9")
     jz1 = len(o); o += b"\x74\x00"
-    o += bytes.fromhex("85 FF")
-    js1 = len(o); o += b"\x78\x00"
+    o += bytes.fromhex("45 85 D2")       # test r10d,r10d (入口标记)
+    js1 = len(o); o += b"\x74\x00"       # jz doM (0=测量入口)
     o += bytes.fromhex("0F B7 D7")
     o += rel_call(GETGLYPH, ZH2_VA + len(o))
     o += rel_jmp(GLYPH_TAIL, ZH2_VA + len(o))
     doM = len(o)
     o += rel_jmp(E85C10_RECURSE, ZH2_VA + len(o))
     ret0 = len(o)
-    o += bytes.fromhex("85 FF")
-    js2 = len(o); o += b"\x78\x00"
+    o += bytes.fromhex("45 85 D2")       # test r10d,r10d
+    js2 = len(o); o += b"\x74\x00"       # jz ret0M
     o += rel_jmp(GLYPH_RET0, ZH2_VA + len(o))
     ret0M = len(o)
     o += rel_jmp(E85C10_RET0, ZH2_VA + len(o))
@@ -137,6 +144,16 @@ def build_shared():
     o[js1 + 1] = rel8(doM, js1)[0]
     o[js2 + 1] = rel8(ret0M, js2)[0]
     return bytes(o)
+
+
+def build_entries():
+    # GLYPH_ENTRY: mov r10d,1 ; jmp shared
+    g = bytearray(bytes.fromhex("41 BA 01 00 00 00"))
+    g += rel_jmp(SHARED_VA, GLYPH_ENTRY_VA + len(g))
+    # MEASURE_ENTRY: xor r10d,r10d ; jmp shared
+    m = bytearray(bytes.fromhex("45 31 D2"))
+    m += rel_jmp(SHARED_VA, MEASURE_ENTRY_VA + len(m))
+    return bytes(g), bytes(m)
 
 
 def build_stub():
@@ -263,8 +280,8 @@ def main():
 
     # 2. hooks
     for va, new, label, orig in (
-        (GLYPH_FB, rel_jmp(SHARED_VA, GLYPH_FB), "glyph-fb", "74 0A 0F B7 D7"),
-        (E85C4E, rel_jmp(SHARED_VA, E85C4E), "E85C4E", "48 85 C9 74 12"),
+        (GLYPH_FB, rel_jmp(GLYPH_ENTRY_VA, GLYPH_FB), "glyph-fb", "74 0A 0F B7 D7"),
+        (E85C4E, rel_jmp(MEASURE_ENTRY_VA, E85C4E), "E85C4E", "48 85 C9 74 12"),
         (FB_STORE, rel_jmp(STUB_VA, FB_STORE) + b"\x90\x90", "fb-store",
          "49 89 85 58 03 00 00"),
     ):
@@ -288,6 +305,11 @@ def main():
     secdata[0x000:0x000 + len(shared)] = shared
     secdata[0x080:0x080 + len(stub)] = stub
     secdata[0x100:0x100 + len(p4)] = p4
+    glyph_entry, measure_entry = build_entries()
+    assert 0x100 + len(p4) <= 0x230, "P4 overlaps entry trampolines"
+    assert 0x230 + len(glyph_entry) <= 0x240 and 0x240 + len(measure_entry) <= 0x300
+    secdata[0x230:0x230 + len(glyph_entry)] = glyph_entry
+    secdata[0x240:0x240 + len(measure_entry)] = measure_entry
     data += secdata
     nh = bytearray(40)
     nh[0:4] = b".zh2"

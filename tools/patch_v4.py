@@ -10,10 +10,12 @@ Diagnosis (from crash dumps AMS2.exe.*.dmp, e.g. 0xCB2E57CF NX fault):
 
 V4 layout (all new code goes into an appended RWX section ".zh2" so it
 can never overlap anything):
-  .zh2 @ VA 0x142F13000 (RVA 0x2F13000), RawOff after file end, 0x800 B:
-    +0x000  shared routine (87 B): GetGlyph-fallback + E85C10-fallback
+  .zh2 @ VA 0x142F25000 (RVA 0x2F25000), RawOff after file end, 0x800 B:
+    +0x000  shared routine (107 B): GetGlyph-fallback + E85C10-fallback
     +0x080  stub (49 B): fb-store capture -> tier slots
     +0x100  P4 variant-tolerant strcmp helper (303 B)
+    +0x230  GLYPH_ENTRY trampoline (11 B): mov r10d,1 ; jmp shared
+    +0x240  MEASURE_ENTRY trampoline (8 B): xor r10d,r10d ; jmp shared
     +0x300  slots[3] (24 B): s12 / s17 / s31 asian font pointers
 
   2026-09 游戏更新后：新版 .text 尾部只剩 244 B 零填充，放不下 303 B 的
@@ -23,20 +25,24 @@ can never overlap anything):
   GetGlyph/E85C10 区 +0x126D0，fb-store/P4 区 +0x6AA0；按特征字节逐站点定位。
 
 Hooks (2026-12-18 版地址):
-  0x140E9D611  glyph-fb   (74 0A 0F B7 D7) -> E9 shared        [only when +0x358==0]
-  0x140E9DA9E  E85C10 fb  (48 85 C9 74 12) -> E9 shared        [rcx=[rbx+0x358] preset]
+  0x140E9D611  glyph-fb   (74 0A 0F B7 D7) -> E9 GLYPH_ENTRY_VA   [only when +0x358==0]
+  0x140E9DA9E  E85C10 fb  (48 85 C9 74 12) -> E9 MEASURE_ENTRY_VA [rcx=[rbx+0x358] preset]
   0x140F0F492  fb-store   (49 89 85 58 03 00 00) -> E9 stub + 2 NOP
   0x140F0E4B1  P4 cache strcmp   -> E8 helper
   0x140F0F39F  P4 slot strcmp    -> E8 helper
 
-Shared routine (entered with rbx=font, rcx=[rbx+0x358], rdi=glyphcode
-(glyph entry, bit31 clear) or rdi=glyph-record (measure entry, bit31 set)):
+Entry trampolines tag the caller path in r10d (a volatile register, never used
+after these hook sites): GLYPH_ENTRY sets r10d=1, MEASURE_ENTRY zeroes r10d.
+This is robust — do NOT infer the path from rdi/edi bits: at E85C4E rdi is the
+glyph-record pointer (its low 32 bits need not have bit31 set).
+
+Shared routine (rbx=font, rcx=[rbx+0x358], rdi=glyphcode or glyph-record):
   test rcx,rcx ; jnz done          ; use game's own +0x358 link if set
   tier = (size<=0x11 ? 0 : size<=0x17 ? 1 : 2);  rcx = slots[tier]
 done:
   cmp rcx,rbx ; je ret0            ; anti-recursion (asian font self-check)
   test rcx,rcx ; jz ret0
-  test edi,edi ; js measure        ; dispatch on record-vs-code bit31
+  test r10d,r10d ; jz measure      ; dispatch on entry-trampoline tag
   glyph: movzx edx,di ; call GetGlyph ; jmp GetGlyph-epilogue
   measure: jmp 0x140E9DAA3         ; original tail-recursion into E85C10
   ret0:  jmp 0x140E9D61D / 0x140E9DAB5 depending on entry
@@ -73,6 +79,8 @@ ZH2_RAWSIZE = 0x800
 SHARED_VA = ZH2_VA + 0x000
 STUB_VA = ZH2_VA + 0x080
 P4_VA = ZH2_VA + 0x100
+GLYPH_ENTRY_VA = ZH2_VA + 0x230
+MEASURE_ENTRY_VA = ZH2_VA + 0x240
 SLOTS_VA = ZH2_VA + 0x300
 
 GLYPH_FB = 0x140E9D611
@@ -138,16 +146,16 @@ def build_shared():
     je1 = len(o); o += b"\x74\x00"                      # 60 je ret0
     o += bytes.fromhex("48 85 C9")                      # 62 test rcx,rcx
     jz1 = len(o); o += b"\x74\x00"                      # 65 jz ret0
-    o += bytes.fromhex("85 FF")                         # 67 test edi,edi
-    js1 = len(o); o += b"\x78\x00"                      # 69 js doM
+    o += bytes.fromhex("45 85 D2")                      # test r10d,r10d (入口标记)
+    js1 = len(o); o += b"\x74\x00"                      # jz doM  (0=测量入口)
     o += bytes.fromhex("0F B7 D7")                      # 71 movzx edx,di
     o += rel_call(GETGLYPH, ZH2_VA + len(o))            # 74 call GetGlyph
     o += rel_jmp(GLYPH_TAIL, ZH2_VA + len(o))           # 79 jmp epilogue
     doM = len(o)                                        # 84
     o += rel_jmp(E85C10_RECURSE, ZH2_VA + len(o))       # 84 jmp 0x140E8B523
     ret0 = len(o)                                       # 89
-    o += bytes.fromhex("85 FF")                         # 89 test edi,edi
-    js2 = len(o); o += b"\x78\x00"                      # 91 js ret0M
+    o += bytes.fromhex("45 85 D2")                      # test r10d,r10d
+    js2 = len(o); o += b"\x74\x00"                      # jz ret0M
     o += rel_jmp(GLYPH_RET0, ZH2_VA + len(o))           # 93 jmp 0x140E8B09D
     ret0M = len(o)                                      # 98
     o += rel_jmp(E85C10_RET0, ZH2_VA + len(o))          # 98 jmp 0x140E8B535
@@ -162,6 +170,17 @@ def build_shared():
     o[js1 + 1] = rel8(doM, js1)[0]
     o[js2 + 1] = rel8(ret0M, js2)[0]
     return bytes(o)
+
+
+# ---------- entry trampolines (tag the caller path in r10d) ----------
+def build_entries():
+    # GLYPH_ENTRY: mov r10d,1 ; jmp shared
+    g = bytearray(bytes.fromhex("41 BA 01 00 00 00"))
+    g += rel_jmp(SHARED_VA, GLYPH_ENTRY_VA + len(g))
+    # MEASURE_ENTRY: xor r10d,r10d ; jmp shared
+    m = bytearray(bytes.fromhex("45 31 D2"))
+    m += rel_jmp(SHARED_VA, MEASURE_ENTRY_VA + len(m))
+    return bytes(g), bytes(m)
 
 
 # ---------- stub ----------
@@ -291,9 +310,9 @@ def main():
 
     # ---- 2. hooks ----
     for va, new, label, orig in (
-        (GLYPH_FB, rel_jmp(SHARED_VA, GLYPH_FB), "glyph-fb",
+        (GLYPH_FB, rel_jmp(GLYPH_ENTRY_VA, GLYPH_FB), "glyph-fb",
          "74 0A 0F B7 D7"),
-        (E85C4E, rel_jmp(SHARED_VA, E85C4E), "E85C4E",
+        (E85C4E, rel_jmp(MEASURE_ENTRY_VA, E85C4E), "E85C4E",
          "48 85 C9 74 12"),
         (FB_STORE, rel_jmp(STUB_VA, FB_STORE) + b"\x90\x90", "fb-store",
          "49 89 85 58 03 00 00"),
@@ -321,6 +340,11 @@ def main():
     secdata[0x000:0x000 + len(shared)] = shared
     secdata[0x080:0x080 + len(stub)] = stub
     secdata[0x100:0x100 + len(p4)] = p4
+    glyph_entry, measure_entry = build_entries()
+    assert 0x100 + len(p4) <= 0x230, "P4 overlaps entry trampolines"
+    assert 0x230 + len(glyph_entry) <= 0x240 and 0x240 + len(measure_entry) <= 0x300
+    secdata[0x230:0x230 + len(glyph_entry)] = glyph_entry
+    secdata[0x240:0x240 + len(measure_entry)] = measure_entry
     # slots stay zero
     data += secdata
     # new section header (name .zh2)
