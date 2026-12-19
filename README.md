@@ -8,8 +8,8 @@ Automobilista 2 简体中文本地化补丁，包含字体渲染修复和完整�
 
 ## 适用版本
 
-- 游戏版本：**2026-09-18 Steam 更新版（v1.6.9.96.3436）**
-  （原始文件大小：AMS2.exe 43,185,224、AMS2AVX.exe 42,980,424、Pakfiles\BOOTFLOW.bff 32,260,497）
+- 游戏版本：**2026-12-18 Steam 更新版（v1.7.0.24.3539，buildid 27514422）**
+  （原始文件大小：AMS2.exe 43,256,904、AMS2AVX.exe 43,051,592、Pakfiles\BOOTFLOW.bff 32,369,041）
 - AMS2.exe（非 AVX）与 AMS2AVX.exe（Steam 实际启动的，CPU 支持 AVX 时由 AMS2.exe 转启）
 - Steam 启动参数：`-novr -lang Chinese-Simple`
 - 地址表与"游戏更新后重新定位"方法：`deliverables/docs/addresses.md`
@@ -44,9 +44,10 @@ AMS2 的字体系统在渲染中文字符时显示为 `*`/方块，原因是多�
 4. **独立 `.zh2` PE 段** — 全部新代码放入追加段（RWX），杜绝旧版补丁代码重叠崩溃问题。
 5. 备份自动生成：`AMS2.exe.bak-v4-orig-<原始大小>-<SHA256前8位>`（按版本区分，仅首次创建；
    游戏更新后新原版不会被老备份挡住——9/18 版 AMS2.exe 与 9/12 版大小相同，只按大小会误判）。
-6. 版本绑定：补丁地址绑定游戏版本（当前 2026-09-18 / v1.6.9.96.3436，相对 09-12 版
-   AMS2.exe 全体 +0x150、AMS2AVX.exe 全体 +0x140）。游戏更新后必须先用
-   `tools/relocate_v4.py` 重新定位地址。
+6. 版本绑定：补丁地址绑定游戏版本（当前 2026-12-18 / v1.7.0.24.3539，buildid 27514422）。
+   本次代码**不再整体平移**，相对 09-12 版分区重定位：AMS2.exe 的 GetGlyph/E85C10 区 +0x126D0、
+   fb-store/P4 区 +0x6AA0；AMS2AVX.exe 分别为 +0x12840、+0x6BA0。
+   游戏更新后必须先用 `tools/relocate_v4.py` 重新定位地址（详见 `deliverables/docs/addresses.md`）。
 
 补丁脚本可重复运行（已打补丁自动跳过）；若游戏更新导致地址失效会**自动中止**而非写坏文件。
 
@@ -75,27 +76,31 @@ AMS2 的字体系统在渲染中文字符时显示为 `*`/方块，原因是多�
 
 ## 翻译覆盖
 
-包内 BOOTFLOW.bff 的 11 个文本表（共 18,253 键）Chinese-Simple 全部为中文：
+包内 BOOTFLOW.bff 的 11 个文本表（共 18,331 键）Chinese-Simple 全部为中文、无 `UNTRANSLATED`：
 
 | 表名 | 总键数 | 覆盖率 |
 |------|--------|--------|
-| Game | 7407 | 100% |
-| Drivers | 4209 | 100% |
+| Game | 7427 | 100% |
+| Drivers | 4257 | 100% |
 | Pit | 2604 | 100% |
-| Career | 1131 | 100% |
-| General | 972 | 100% |
+| Career | 1132 | 100% |
+| General | 973 | 100% |
 | Platform | 874 | 100% |
-| RAC | 664 | 100% |
+| RAC | 672 | 100% |
 | Online | 160 | 100% |
 | ChatFilter | 103 | 100% |
 | VehicleDetails | 82 | 100% |
 | Presence | 47 | 100% |
-| **合计** | **18,253** | **100%** |
+| **合计** | **18,331** | **100%** |
 
-本次更新后清零的原版 `UNTRANSLATED` 缺口：**1,489 条**
-（Game 1094、RAC 220、General 138、Platform 32、Pit 4、Presence 1）。
-2026-09-18 版与 09-12 版的文本表**键集合完全一致**（仅 Game 表 4 字节元数据差异），
-因此 9/18 汉化无需新翻译，重新解包后复用既有译文回包即可。
+本次更新后清零的原版 `UNTRANSLATED` 缺口：**1,516 条**
+（Game 1113、RAC 228、General 138、Platform 32、Pit 4、Presence 1）。
+2026-12-18 版相对 09-18 版：新增 97 键、删除 19 个旧车手键；共同键的英文/中文原值无变化。
+新增键中 70 个为自带原文的专有名词（车手名、Formula Classic Gen5、Istanbul Park GP 等），其余 27 个
+原版为 `UNTRANSLATED`，已补译进 `translations.json`：Game 19 条（1989 复古 F1 轮胎配方 14 条
+`光头胎 B（硬）/C（中）/D（软）`、`排时光头胎`，AI 设置 5 条 `AI 对 AI 的攻击性`、
+`AI 对玩家的攻击性`、`AI 攻击性（AI/玩家）`、`技术（干/湿）`、`技术（牵引力/刹车）`）；
+RAC 8 条（`呼叫拖车`，赛道抓地力 `极低/低/标准/高/极高`、`路面抓地力`、`路面磨损性`）。
 
 其余表（Credits 305、SetupEngineer 161、Splash 14）游戏原版自带完整中文：
 Credits 位于 `MenuSetup.bff`，无缺口，不需要替换。
@@ -104,8 +109,8 @@ Credits 位于 `MenuSetup.bff`，无缺口，不需要替换。
 
 | 工具 | 用途 |
 |------|------|
-| `relocate_v4.py` | **游戏更新后**：扫描特征字节自动重定位补丁地址（校验统一差值 + P4 调用点），输出可直接粘贴的常量块 |
-| `patch_v4.py` / `patch_v4_avx.py` | 字体补丁（AMS2 / AMS2AVX，可重复运行，地址常量=2026-09-18 版） |
+| `relocate_v4.py` | **游戏更新后**：以最近一版原版为参照，扫描特征字节、按区段计算差值、校验函数窗口与 P4 调用点、算新 .zh2 RVA，输出可直接粘贴的常量块 |
+| `patch_v4.py` / `patch_v4_avx.py` | 字体补丁（AMS2 / AMS2AVX，可重复运行，地址常量=2026-12-18 版） |
 | `kap_all.py` | .bff 解包（RC4 解密 + zlib/Oodle 解压） |
 | `kap_repack.py` | .bff 回包（目录重加密 + zlib 压缩） |
 | `tdb_dump.py` | .tdb 解析导出多语言 TSV |
@@ -158,15 +163,15 @@ python tools\deploy.py --deploy
   `kap_all.py` 解包 → `tdb_dump.py` → `tdb_extract.py` → `check_missing.py` 列出新键
   → 补进 translations.json → `deploy.py --deploy`。详见"游戏更新后如何恢复"。
 
-## 游戏更新后如何恢复（2026-09-18 更新已按此流程验证）
+## 游戏更新后如何恢复（2026-12-18 更新已按此流程验证）
 
 **第 0 步：判断游戏是否真的更新了**——比对原始文件大小 **和 SHA256**
 （`deliverables/docs/checksums.txt` 有记录）：
 
 - 大小与哈希都一致 → 只是被还原，重新覆盖 `deliverables/` 里的文件即可。
 - 不一致 → 新版本，**旧 exe 不能再用**（补丁地址失效），走下面流程。
-  ⚠ 9/18 版 `AMS2.exe` 与 9/12 版**大小完全相同**（43,185,224）但内容不同，
-  **只比大小会误判**，必须比哈希。
+  ⚠ 必须比哈希：历史上 9/18 版 `AMS2.exe` 与 9/12 版就曾**大小完全相同**（43,185,224）但内容不同；
+  本版（12-18）三个文件的大小和内容都变化，仍应以 `checksums.txt` 的 SHA256 为准。
 
 **第 1 步：用 Steam 还原出新的原版文件**（旧 exe 已覆盖、且没有新原版备份时必需）
 
@@ -179,17 +184,18 @@ rem （会重新下载被改动的 exe / pak，本次约 120MB；153GB 的校验
 无弹窗、WER 无 APPCRASH）。看日志 `Documents\Automobilista 2\log\online.log`：
 
 ```
-[Session][BuildVerInject] SMSPHX.20260912.3432...   <-- exe 自带版本
-[Session][BuildVer]       SMSPHX.20260918.3436...   <-- 游戏内容版本（不一致 → 退出）
+[Session][BuildVerInject] SMSPHX.20260918.3436...   <-- exe 自带版本（旧）
+[Session][BuildVer]       SMSPHX.20261218.3539...   <-- 游戏内容版本（新；不一致 → 退出）
 ```
 
 **第 2 步：重定位地址 + 重新打补丁**
 
 ```cmd
-rem ① 自动重定位：扫特征字节、校验统一差值、算出新常量与 .zh2 RVA
+rem ① 自动重定位：以最近一版原版为参照，扫特征字节、按区段计算差值、校验函数窗口与 P4 调用点、算新 .zh2 RVA
 python tools\relocate_v4.py
-rem    本次实测结果：AMS2.exe 全体 +0x150、AMS2AVX.exe 全体 +0x140
-rem    （GetGlyph/E85C10 入口 48 字节逐字节一致；P4 两处 strcmp 调用目标同步平移）
+rem    本次（12-18 vs 09-12）实测：AMS2.exe glyph 区 +0x126D0 / fb-store 区 +0x6AA0；
+rem    AMS2AVX.exe glyph 区 +0x12840 / fb-store 区 +0x6BA0——不再是整体平移。
+rem    （GetGlyph/E85C10 入口 48 字节逐字节一致；P4 调用目标为新版 strcmp thunk）
 rem ② 按输出把常量写进 tools\patch_v4.py / patch_v4_avx.py（含 ZH2_RVA）
 rem ③ 打补丁（钩子字节不符会打印 ABORT 且完全不写盘，安全）
 python tools\patch_v4.py
@@ -202,11 +208,11 @@ python tools\tdb_extract.py
 python tools\check_missing.py
 
 rem ⑤ 把 need_translation.json 里的新键翻译后补进 translations.json
-rem    （9/18 更新时该文件为空——键集合未变，译文 100% 复用）
+rem    （12-18 更新时该文件有 27 条新增未翻译键，已按术语表补译；其余 1,489 条复用原有译文）
 rem ⑥ 重新打包并部署（自动备份新版原版 pak 到 work\deploy\backup\）
 python tools\deploy.py --deploy
 
-rem ⑦ 实测：启动游戏确认不再静默退出，并目视确认中文渲染（V1.6.9.96.3436 界面全中文、无 * 与 UNTRANSLATED）
+rem ⑦ 实测：启动游戏确认不再静默退出，并目视确认中文渲染（V1.7.0.24.3539 主菜单/自定义赛事界面全中文、无 * 与 UNTRANSLATED）
 ```
 
 **第 3 步：更新交付物**——把游戏目录的 `AMS2.exe`、`AMS2AVX.exe`、`Pakfiles\BOOTFLOW.bff`
@@ -221,7 +227,7 @@ rem ⑦ 实测：启动游戏确认不再静默退出，并目视确认中文渲
 ## 恢复原版
 
 Steam 库 → 右键游戏 → 属性 → 已安装文件 → **验证游戏文件完整性**（一键还原），
-或手动用备份覆盖回原文件（exe 备份 `AMS2.exe.bak-v4-orig` 等位于游戏目录）。
+或手动用备份覆盖回原文件（exe 备份 `AMS2.exe.bak-v4-orig-<原始大小>-<哈希前8位>` 等位于游戏目录）。
 
 ## 术语表
 
@@ -235,4 +241,5 @@ Steam 库 → 右键游戏 → 属性 → 已安装文件 → **验证游戏文�
   （补丁脚本会校验并安全中止，不会写坏文件）。
 - **版本不符的旧 exe 会让游戏静默退出**（exit code 0，无任何报错提示），
   排查时优先看 `Documents\Automobilista 2\log\online.log` 的 `BuildVerInject` 与 `BuildVer` 是否一致。
-- 判定游戏版本不能只比文件大小：2026-09-18 版 `AMS2.exe` 与 09-12 版同为 43,185,224 字节。
+- 判定游戏版本不能只比文件大小：应以 `deliverables/docs/checksums.txt` 的 SHA256 为准
+  （历史上 9/18 与 9/12 的 `AMS2.exe` 曾同为 43,185,224 字节但内容不同）。

@@ -5,21 +5,22 @@ The user's Steam launch actually runs AMS2AVX.exe (AMS2.exe is a
 bootstrapper that re-launches AMS2AVX.exe on AVX-capable CPUs). This
 applies the same CJK-fallback patch to the AVX build.
 
-AVX addresses (pattern-verified against AMS2; 2026-09 更新版 = 旧版 + 0x56B0):
-  GetGlyph            0x140E83020
-  glyph-fb hook       0x140E830A1   (74 0A 0F B7 D7)
-  GetGlyph epilogue   0x140E830AF
-  GetGlyph ret0       0x140E830AD
-  E85C10 (measure)    0x140E834F0
-  E85C10 fb hook      0x140E8352E   (48 85 C9 74 12)
-  E85C10 recurse      0x140E83533
-  E85C10 ret0         0x140E83545
-  fb-store            0x140F009C2   (49 89 85 58 03 00 00)
-  fb-store next       0x140F009C9
-  P4 cache strcmp     0x140EFF9E1
-  P4 slot strcmp      0x140F008CF
+AVX addresses (2026-12-18 版 v1.7.0.24.3539；相对 09-12 版非统一平移：
+  GetGlyph/E85C10 区 +0x12840，fb-store/P4 区 +0x6BA0):
+  GetGlyph            0x140E95720
+  glyph-fb hook       0x140E957A1   (74 0A 0F B7 D7)
+  GetGlyph epilogue   0x140E957AF
+  GetGlyph ret0       0x140E957AD
+  E85C10 (measure)    0x140E95BF0
+  E85C10 fb hook      0x140E95C2E   (48 85 C9 74 12)
+  E85C10 recurse      0x140E95C33
+  E85C10 ret0         0x140E95C45
+  fb-store            0x140F07422   (49 89 85 58 03 00 00)
+  fb-store next       0x140F07429
+  P4 cache strcmp     0x140F06441
+  P4 slot strcmp      0x140F0732F
 
-New .zh2 section @ RVA 0x2EE1000 (right after .bind end), 0x800 bytes:
+New .zh2 section @ RVA 0x2EF4000 (right after .bind end), 0x800 bytes:
   +0x000 shared routine (87 B)
   +0x080 stub (49 B)
   +0x100 P4 variant-tolerant strcmp helper (303 B)
@@ -40,7 +41,7 @@ def _sha8(path):
 
 BAK = "%s.bak-v4-orig-%d-%s" % (EXE, os.path.getsize(EXE), _sha8(EXE))
 
-ZH2_RVA = 0x2EE1000
+ZH2_RVA = 0x2EF4000
 ZH2_VA = 0x140000000 + ZH2_RVA
 ZH2_RAWSIZE = 0x800
 SHARED_VA = ZH2_VA + 0x000
@@ -48,18 +49,18 @@ STUB_VA = ZH2_VA + 0x080
 P4_VA = ZH2_VA + 0x100
 SLOTS_VA = ZH2_VA + 0x300
 
-# 2026-09-18 更新版地址 = 上一版 + 0x140
-GLYPH_FB = 0x140E830A1
-E85C4E = 0x140E8352E
-FB_STORE = 0x140F009C2
-FB_NEXT = 0x140F009C9
-GETGLYPH = 0x140E83020
-GLYPH_TAIL = 0x140E830AF
-GLYPH_RET0 = 0x140E830AD
-E85C10_RECURSE = 0x140E83533
-E85C10_RET0 = 0x140E83545
-P4_CALL1_VA = 0x140EFF9E1
-P4_CALL2_VA = 0x140F008CF
+# 2026-12-18 更新版（v1.7.0.24.3539，AMS2AVX.exe 43,051,592 字节）：非统一平移
+GLYPH_FB = 0x140E957A1
+E85C4E = 0x140E95C2E
+FB_STORE = 0x140F07422
+FB_NEXT = 0x140F07429
+GETGLYPH = 0x140E95720
+GLYPH_TAIL = 0x140E957AF
+GLYPH_RET0 = 0x140E957AD
+E85C10_RECURSE = 0x140E95C33
+E85C10_RET0 = 0x140E95C45
+P4_CALL1_VA = 0x140F06441
+P4_CALL2_VA = 0x140F0732F
 
 
 def rel_jmp(to_va, from_va):

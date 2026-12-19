@@ -18,14 +18,16 @@ can never overlap anything):
 
   2026-09 游戏更新后：新版 .text 尾部只剩 244 B 零填充，放不下 303 B 的
   P4 helper，因此 P4 也移入 .zh2 段（不再使用 .text tail cave，也不再需要
-  .text VSize 修补）。所有代码地址 = 上一版地址 + 0x150（2026-09-18 版）。
+  .text VSize 修补）。
+  2026-12-18 更新（v1.7.0.24.3539）：各段非统一平移——相对 09-12 版，
+  GetGlyph/E85C10 区 +0x126D0，fb-store/P4 区 +0x6AA0；按特征字节逐站点定位。
 
-Hooks (2026-09-18 版地址):
-  0x140E8B091  glyph-fb   (74 0A 0F B7 D7) -> E9 shared        [only when +0x358==0]
-  0x140E8B51E  E85C10 fb  (48 85 C9 74 12) -> E9 shared        [rcx=[rbx+0x358] preset]
-  0x140F08B42  fb-store   (49 89 85 58 03 00 00) -> E9 stub + 2 NOP
-  0x140F07B61  P4 cache strcmp   -> E8 helper
-  0x140F08A4F  P4 slot strcmp    -> E8 helper
+Hooks (2026-12-18 版地址):
+  0x140E9D611  glyph-fb   (74 0A 0F B7 D7) -> E9 shared        [only when +0x358==0]
+  0x140E9DA9E  E85C10 fb  (48 85 C9 74 12) -> E9 shared        [rcx=[rbx+0x358] preset]
+  0x140F0F492  fb-store   (49 89 85 58 03 00 00) -> E9 stub + 2 NOP
+  0x140F0E4B1  P4 cache strcmp   -> E8 helper
+  0x140F0F39F  P4 slot strcmp    -> E8 helper
 
 Shared routine (entered with rbx=font, rcx=[rbx+0x358], rdi=glyphcode
 (glyph entry, bit31 clear) or rdi=glyph-record (measure entry, bit31 set)):
@@ -36,12 +38,12 @@ done:
   test rcx,rcx ; jz ret0
   test edi,edi ; js measure        ; dispatch on record-vs-code bit31
   glyph: movzx edx,di ; call GetGlyph ; jmp GetGlyph-epilogue
-  measure: jmp 0x140E8B523         ; original tail-recursion into E85C10
-  ret0:  jmp 0x140E8B09D / 0x140E8B535 depending on entry
+  measure: jmp 0x140E9DAA3         ; original tail-recursion into E85C10
+  ret0:  jmp 0x140E9D61D / 0x140E9DAB5 depending on entry
 
 Stub (r13=slot font, rax=asian font just loaded by fallback):
   mov [r13+0x358],rax              ; original instruction (kept)
-  tier = f([r13+0x44]);  slots[tier] = rax ; jmp 0x140F08B49 (lock inc)
+  tier = f([r13+0x44]);  slots[tier] = rax ; jmp 0x140F0F499 (lock inc)
 
 Run with the game CLOSED.
 """
@@ -59,13 +61,13 @@ def _sha8(path):
 BAK = "%s.bak-v4-orig-%d-%s" % (EXE, os.path.getsize(EXE), _sha8(EXE))
 
 # ---------- constants ----------
-# 游戏版本：2026-09-18 Steam 更新版（v1.6.9.96.3436，AMS2.exe 43,185,224 字节）
-# 新地址 = 2026-09-12 版地址 + 0x150（引擎代码整体后移；GetGlyph/E85C10 函数
-# 入口 48 字节窗口逐字节一致，P4 strcmp 调用目标同步平移 0x150，指纹唯一命中）
-P4_CALL1_VA = 0x140F07B61
-P4_CALL2_VA = 0x140F08A4F
+# 游戏版本：2026-12-18 Steam 更新版（v1.7.0.24.3539，AMS2.exe 43,256,904 字节）
+# 非统一平移：相对 09-12 版 GetGlyph/E85C10 区 +0x126D0，fb-store/P4 区 +0x6AA0。
+# GetGlyph/E85C10 入口 48 字节窗口逐字节一致；P4 调用点由 strcmp thunk 反查确认。
+P4_CALL1_VA = 0x140F0E4B1
+P4_CALL2_VA = 0x140F0F39F
 
-ZH2_RVA = 0x2F13000
+ZH2_RVA = 0x2F25000          # 2026-12-18 版 SizeOfImage（原 .bind 之后）
 ZH2_VA = 0x140000000 + ZH2_RVA
 ZH2_RAWSIZE = 0x800
 SHARED_VA = ZH2_VA + 0x000
@@ -73,15 +75,15 @@ STUB_VA = ZH2_VA + 0x080
 P4_VA = ZH2_VA + 0x100
 SLOTS_VA = ZH2_VA + 0x300
 
-GLYPH_FB = 0x140E8B091
-E85C4E = 0x140E8B51E
-FB_STORE = 0x140F08B42
-FB_NEXT = 0x140F08B49
-GETGLYPH = 0x140E8B010
-GLYPH_TAIL = 0x140E8B09F
-GLYPH_RET0 = 0x140E8B09D
-E85C10_RECURSE = 0x140E8B523
-E85C10_RET0 = 0x140E8B535
+GLYPH_FB = 0x140E9D611
+E85C4E = 0x140E9DA9E
+FB_STORE = 0x140F0F492
+FB_NEXT = 0x140F0F499
+GETGLYPH = 0x140E9D590
+GLYPH_TAIL = 0x140E9D61F
+GLYPH_RET0 = 0x140E9D61D
+E85C10_RECURSE = 0x140E9DAA3
+E85C10_RET0 = 0x140E9DAB5
 
 
 def rel_jmp(to_va, from_va):

@@ -1261,6 +1261,12 @@
   },
   {
     "table": "Career",
+    "key": "Career_ChampionshipNames_FClassicGen5",
+    "english": "Formula Classic Gen5",
+    "chinese": "Formula Classic Gen5"
+  },
+  {
+    "table": "Career",
     "key": "Career_Disciplines_Other",
     "english": "Other",
     "chinese": "其他"
@@ -20017,7 +20023,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_AiresSilvaFCLASG3",
+    "key": "Drivers_Name_AiresSilvaFCLASG4",
     "english": "Aires Silva",
     "chinese": "Aires Silva"
   },
@@ -20053,7 +20059,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_AndreRochFCLASG3",
+    "key": "Drivers_Name_AndreRochFCLASG4",
     "english": "Andre Roch",
     "chinese": "Andre Roch"
   },
@@ -20083,7 +20089,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_ArmaniDeCarreraFCLASG3",
+    "key": "Drivers_Name_ArmaniDeCarreraFCLASG4",
     "english": "Armani de Carrera",
     "chinese": "Armani de Carrera"
   },
@@ -20125,7 +20131,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_EmilioParisiFCLASG3",
+    "key": "Drivers_Name_EmilioParisiFCLASG4",
     "english": "Emilio Parisi",
     "chinese": "Emilio Parisi"
   },
@@ -20155,7 +20161,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_GeraldBauerFCLASG3",
+    "key": "Drivers_Name_GeraldBauerFCLASG4",
     "english": "Gerald Bauer",
     "chinese": "Gerald Bauer"
   },
@@ -20173,7 +20179,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_IvantiCastelliFCLASG3",
+    "key": "Drivers_Name_IvantiCastelliFCLASG4",
     "english": "Ivanti Castelli",
     "chinese": "Ivanti Castelli"
   },
@@ -20185,7 +20191,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_JohnSherbertFCLASG3",
+    "key": "Drivers_Name_JohnSherbertFCLASG4",
     "english": "John Sherbert",
     "chinese": "John Sherbert"
   },
@@ -20197,7 +20203,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_JeanAlarieFCLASG3",
+    "key": "Drivers_Name_JeanAlarieFCLASG4",
     "english": "Jean Alarie",
     "chinese": "Jean Alarie"
   },
@@ -20215,7 +20221,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_LuigiMessinaFCLASG3",
+    "key": "Drivers_Name_LuigiMessinaFCLASG4",
     "english": "Luigi Messina",
     "chinese": "Luigi Messina"
   },
@@ -20227,7 +20233,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_MarcioGonsalvesFCLASG3",
+    "key": "Drivers_Name_MarcioGonsalvesFCLASG4",
     "english": "Marcio Gonsalves",
     "chinese": "Marcio Gonsalves"
   },
@@ -20245,7 +20251,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_MaricioAlbertoFCLASG3",
+    "key": "Drivers_Name_MaricioAlbertoFCLASG4",
     "english": "Maricio Alberto",
     "chinese": "Maricio Alberto"
   },
@@ -20305,7 +20311,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_NylesMarshallFCLASG3",
+    "key": "Drivers_Name_NylesMarshallFCLASG4",
     "english": "Nyles Marshall",
     "chinese": "Nyles Marshall"
   },
@@ -20323,7 +20329,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_NiltonPereiraFCLASG3",
+    "key": "Drivers_Name_NiltonPereiraFCLASG4",
     "english": "Nilton Pereira",
     "chinese": "Nilton Pereira"
   },
@@ -20365,7 +20371,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_RobertoPorcelliFCLASG3",
+    "key": "Drivers_Name_RobertoPorcelliFCLASG4",
     "english": "Roberto Porcelli",
     "chinese": "Roberto Porcelli"
   },
@@ -20383,7 +20389,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_SaburoNarimatsuFCLASG3",
+    "key": "Drivers_Name_SaburoNarimatsuFCLASG4",
     "english": "Saburo Narimatsu",
     "chinese": "Saburo Narimatsu"
   },
@@ -20425,7 +20431,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_TimoBastianFCLASG3",
+    "key": "Drivers_Name_TimoBastianFCLASG4",
     "english": "Timo Bastian",
     "chinese": "Timo Bastian"
   },
@@ -21433,7 +21439,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_GinoMandelliFCLASG3",
+    "key": "Drivers_Name_GinoMandelliFCLASG4",
     "english": "Gino Mandelli",
     "chinese": "Gino Mandelli"
   },
@@ -27997,7 +28003,7 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_NinoLandiFCLASG4",
+    "key": "Drivers_Name_NinoLandiFCLASG5",
     "english": "Nino Landi",
     "chinese": "Nino Landi"
   },
@@ -28009,157 +28015,157 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_LuigiMessinaFCLASG4",
+    "key": "Drivers_Name_LuigiMessinaFCLASG5",
     "english": "Luigi Messina",
     "chinese": "Luigi Messina"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_GinoMandelliFCLASG4",
+    "key": "Drivers_Name_GinoMandelliFCLASG5",
     "english": "Gino Mandelli",
     "chinese": "Gino Mandelli"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_TimoBastianFCLASG4",
+    "key": "Drivers_Name_TimoBastianFCLASG5",
     "english": "Timo Bastian",
     "chinese": "Timo Bastian"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_ErikDalmasFCLASG4",
+    "key": "Drivers_Name_ErikDalmasFCLASG5",
     "english": "Erik Dalmas",
     "chinese": "Erik Dalmas"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_MartyTrundleFCLASG4",
+    "key": "Drivers_Name_MartyTrundleFCLASG5",
     "english": "Marty Trundle",
     "chinese": "Marty Trundle"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_MarkTrundleFCLASG4",
+    "key": "Drivers_Name_MarkTrundleFCLASG5",
     "english": "Mark Trundle",
     "chinese": "Mark Trundle"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_AndreRochFCLASG4",
+    "key": "Drivers_Name_AndreRochFCLASG5",
     "english": "Andre Roch",
     "chinese": "Andre Roch"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_JeanAlarieFCLASG4",
+    "key": "Drivers_Name_JeanAlarieFCLASG5",
     "english": "Jean Alarie",
     "chinese": "Jean Alarie"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_NylesMarshallFCLASG4",
+    "key": "Drivers_Name_NylesMarshallFCLASG5",
     "english": "Nyles Marshall",
     "chinese": "Nyles Marshall"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_RobertoPorcelliFCLASG4",
+    "key": "Drivers_Name_RobertoPorcelliFCLASG5",
     "english": "Roberto Porcelli",
     "chinese": "Roberto Porcelli"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_MarcioGonsalvesFCLASG4",
+    "key": "Drivers_Name_MarcioGonsalvesFCLASG5",
     "english": "Marcio Gonsalves",
     "chinese": "Marcio Gonsalves"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_IvantiCastelliFCLASG4",
+    "key": "Drivers_Name_IvantiCastelliFCLASG5",
     "english": "Ivanti Castelli",
     "chinese": "Ivanti Castelli"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_SaburoNarimatsuFCLASG4",
+    "key": "Drivers_Name_SaburoNarimatsuFCLASG5",
     "english": "Saburo Narimatsu",
     "chinese": "Saburo Narimatsu"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_SalvatoreMarinoFCLASG4",
+    "key": "Drivers_Name_SalvatoreMarinoFCLASG5",
     "english": "Salvatore Marino",
     "chinese": "Salvatore Marino"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_EmilioParisiFCLASG4",
+    "key": "Drivers_Name_EmilioParisiFCLASG5",
     "english": "Emilio Parisi",
     "chinese": "Emilio Parisi"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_JaakkoJuhaniLahtiFCLASG4",
+    "key": "Drivers_Name_JaakkoJuhaniLahtiFCLASG5",
     "english": "Jaakko Juhani Lahti",
     "chinese": "Jaakko Juhani Lahti"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_MikoHanninenFCLASG4",
+    "key": "Drivers_Name_MikoHanninenFCLASG5",
     "english": "Miko Hanninen",
     "chinese": "Miko Hanninen"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_MarkellFenstermacherFCLASG4",
+    "key": "Drivers_Name_MarkellFenstermacherFCLASG5",
     "english": "Markell Fenstermacher",
     "chinese": "Markell Fenstermacher"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_NiltonPereiraFCLASG4",
+    "key": "Drivers_Name_NiltonPereiraFCLASG5",
     "english": "Nilton Pereira",
     "chinese": "Nilton Pereira"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_AlessioArdiFCLASG4",
+    "key": "Drivers_Name_AlessioArdiFCLASG5",
     "english": "Alessio Ardi",
     "chinese": "Alessio Ardi"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_ArmaniDeCarreraFCLASG4",
+    "key": "Drivers_Name_ArmaniDeCarreraFCLASG5",
     "english": "Armani de Carrera",
     "chinese": "Armani de Carrera"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_MaricioAlbertoFCLASG4",
+    "key": "Drivers_Name_MaricioAlbertoFCLASG5",
     "english": "Maricio Alberto",
     "chinese": "Maricio Alberto"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_SvenSwansonFCLASG4",
+    "key": "Drivers_Name_SvenSwansonFCLASG5",
     "english": "Sven Swanson",
     "chinese": "Sven Swanson"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_JohnSherbertFCLASG4",
+    "key": "Drivers_Name_JohnSherbertFCLASG5",
     "english": "John Sherbert",
     "chinese": "John Sherbert"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_AiresSilvaFCLASG4MP46",
+    "key": "Drivers_Name_AiresSilvaFCLASG5MP46",
     "english": "Aires Silva",
     "chinese": "Aires Silva"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_GeraldBauerFCLASG4MP46",
+    "key": "Drivers_Name_GeraldBauerFCLASG5MP46",
     "english": "Gerald Bauer",
     "chinese": "Gerald Bauer"
   },
@@ -28207,55 +28213,55 @@
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_SandroMartiniFCLASG3",
+    "key": "Drivers_Name_SandroMartiniFCLASG4",
     "english": "Sandro Martini",
     "chinese": "Sandro Martini"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_RonaldoMoreiraFCLASG3",
+    "key": "Drivers_Name_RonaldoMoreiraFCLASG4",
     "english": "Ronaldo Moreira",
     "chinese": "Ronaldo Moreira"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_CanioLeoneFCLASG3",
+    "key": "Drivers_Name_CanioLeoneFCLASG4",
     "english": "Canio Leone",
     "chinese": "Canio Leone"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_AldoContiFCLASG3",
+    "key": "Drivers_Name_AldoContiFCLASG4",
     "english": "Aldo Conti",
     "chinese": "Aldo Conti"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_NinoLandiFCLASG3",
+    "key": "Drivers_Name_NinoLandiFCLASG4",
     "english": "Nino Landi",
     "chinese": "Nino Landi"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_PierrickAlbertFCLASG3",
+    "key": "Drivers_Name_PierrickAlbertFCLASG4",
     "english": "Pierrick Albert",
     "chinese": "Pierrick Albert"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_ErwanBertinFCLASG3",
+    "key": "Drivers_Name_ErwanBertinFCLASG4",
     "english": "Erwan Bertin",
     "chinese": "Erwan Bertin"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_AgiroSasakiFCLASG3",
+    "key": "Drivers_Name_AgiroSasakiFCLASG4",
     "english": "Agiro Sasaki",
     "chinese": "Agiro Sasaki"
   },
   {
     "table": "Drivers",
-    "key": "Drivers_Name_DylanWarrainFCLASG3",
+    "key": "Drivers_Name_DylanWarrainFCLASG4",
     "english": "Dylan Warrain",
     "chinese": "Dylan Warrain"
   },
@@ -34456,6 +34462,294 @@
     "key": "Drivers_Name_TomHardyGT1PANOZGTR1",
     "english": "Tom Hardy",
     "chinese": "Tom Hardy"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_AiresSilvaFCLASG3",
+    "english": "Aires Silva",
+    "chinese": "Aires Silva"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_AldoContiFCLASG3",
+    "english": "Aldo Conti",
+    "chinese": "Aldo Conti"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_AndreRochFCLASG3",
+    "english": "Andre Roch",
+    "chinese": "Andre Roch"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_ArmanideCarreraFCLASG3",
+    "english": "Armani de Carrera",
+    "chinese": "Armani de Carrera"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_DylanWarrainFCLASG3",
+    "english": "Dylan Warrain",
+    "chinese": "Dylan Warrain"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_EdwardCheetahFCLASG3",
+    "english": "Edward Cheetah",
+    "chinese": "Edward Cheetah"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_EmilioParisiFCLASG3",
+    "english": "Emilio Parisi",
+    "chinese": "Emilio Parisi"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_GeraldBauerFCLASG3",
+    "english": "Gerald Bauer",
+    "chinese": "Gerald Bauer"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_IvantiCastelliFCLASG3",
+    "english": "Ivanti Castelli",
+    "chinese": "Ivanti Castelli"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_JeanAlarieFCLASG3",
+    "english": "Jean Alarie",
+    "chinese": "Jean Alarie"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_JohnathanParkerFCLASG3",
+    "english": "Johnathan Parker",
+    "chinese": "Johnathan Parker"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_LuigiMessinaFCLASG3",
+    "english": "Luigi Messina",
+    "chinese": "Luigi Messina"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_LuisPenaSolisFCLASG3",
+    "english": "Luis Pena-Solis",
+    "chinese": "Luis Pena-Solis"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_MarcioGonsalvesFCLASG3",
+    "english": "Marcio Gonsalves",
+    "chinese": "Marcio Gonsalves"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_MaricioAlbertoFCLASG3",
+    "english": "Maricio Alberto",
+    "chinese": "Maricio Alberto"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_NiltonPereiraFCLASG3",
+    "english": "Nilton Pereira",
+    "chinese": "Nilton Pereira"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_NylesMarshallFCLASG3",
+    "english": "Nyles Marshall",
+    "chinese": "Nyles Marshall"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_OlivierGuichardFCLASG3",
+    "english": "Olivier Guichard",
+    "chinese": "Olivier Guichard"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_PierrickAlbertFCLASG3",
+    "english": "Pierrick Albert",
+    "chinese": "Pierrick Albert"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_RemyLareuxFCLASG3",
+    "english": "Remy Lareux",
+    "chinese": "Remy Lareux"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_RobertoPorcelliFCLASG3",
+    "english": "Roberto Porcelli",
+    "chinese": "Roberto Porcelli"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_SaburoNarimatsuFCLASG3",
+    "english": "Saburo Narimatsu",
+    "chinese": "Saburo Narimatsu"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_SandroMartiniFCLASG3",
+    "english": "Sandro Martini",
+    "chinese": "Sandro Martini"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_TimoBastianFCLASG3",
+    "english": "Timo Bastian",
+    "chinese": "Timo Bastian"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_BrianBlackmanS50",
+    "english": "Brian Blackman",
+    "chinese": "Brian Blackman"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_ChristianCroftS50",
+    "english": "Christian Croft",
+    "chinese": "Christian Croft"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_DarenBallS50",
+    "english": "Daren Ball",
+    "chinese": "Daren Ball"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_FrankPohlS50",
+    "english": "Frank Pohl",
+    "chinese": "Frank Pohl"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_FredGarnerS50",
+    "english": "Fred Garner",
+    "chinese": "Fred Garner"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_GeraldLerouxS50",
+    "english": "Gerald Leroux",
+    "chinese": "Gerald Leroux"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_HagenHoffmannS50",
+    "english": "Hagen Hoffmann",
+    "chinese": "Hagen Hoffmann"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_HannesLaitinenS50",
+    "english": "Hannes Laitinen",
+    "chinese": "Hannes Laitinen"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_HelmuthMaurerS50",
+    "english": "Helmuth Maurer",
+    "chinese": "Helmuth Maurer"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_HugodeFontaineS50",
+    "english": "Hugo de Fontaine",
+    "chinese": "Hugo de Fontaine"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_JonBomanS50",
+    "english": "Jon Boman",
+    "chinese": "Jon Boman"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_KunoArnoldJrS50",
+    "english": "Kuno Arnold Jr",
+    "chinese": "Kuno Arnold Jr"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_MarshallGrahamS50",
+    "english": "Marshall Graham",
+    "chinese": "Marshall Graham"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_NicoValentiniS50",
+    "english": "Nico Valentini",
+    "chinese": "Nico Valentini"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_PauloRamirezS50",
+    "english": "Paulo Ramirez",
+    "chinese": "Paulo Ramirez"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_ReijoWiklundS50",
+    "english": "Reijo Wiklund",
+    "chinese": "Reijo Wiklund"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_RicardoSteinerS50",
+    "english": "Ricardo Steiner",
+    "chinese": "Ricardo Steiner"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_RudolfLindnerS50",
+    "english": "Rudolf Lindner",
+    "chinese": "Rudolf Lindner"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_SamuelPowellS50",
+    "english": "Samuel Powell",
+    "chinese": "Samuel Powell"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_ScottHarrisS50",
+    "english": "Scott Harris",
+    "chinese": "Scott Harris"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_TheodorePietersS50",
+    "english": "Theodore Pieters",
+    "chinese": "Theodore Pieters"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_UnoNordinS50",
+    "english": "Uno Nordin",
+    "chinese": "Uno Nordin"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_VictorElliottS50",
+    "english": "Victor Elliott",
+    "chinese": "Victor Elliott"
+  },
+  {
+    "table": "Drivers",
+    "key": "Drivers_Name_WillyKaiserS50",
+    "english": "Willy Kaiser",
+    "chinese": "Willy Kaiser"
   },
   {
     "table": "Game",
@@ -57577,6 +57871,90 @@
   },
   {
     "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickB",
+    "english": "Slick B (Hard)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickBRear",
+    "english": "Slick B (Hard)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickC",
+    "english": "Slick C (Medium)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickCRear",
+    "english": "Slick C (Medium)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickD",
+    "english": "Slick D (Soft)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickDRear",
+    "english": "Slick D (Soft)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1986Qual",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1986QualRear",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1988Qual",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1988QualRear",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1990Qual",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1990QualRear",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1991Qual",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1991QualRear",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
     "key": "Game_CareerOptions_Standard",
     "english": "Real",
     "chinese": "真实"
@@ -72469,6 +72847,36 @@
   },
   {
     "table": "Game",
+    "key": "Game_UI_OpponentAggressionAI",
+    "english": "AI Aggression vs AI",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_UI_OpponentAggressionPlayer",
+    "english": "AI Aggression vs Player",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_UI_OpponentAggressionAIP",
+    "english": "AI Aggression (AI/P)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_UI_SkillDryWet",
+    "english": "Skill (Dry/Wet)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_UI_SkillThrottleBrake",
+    "english": "Skill (Traction/Brakes)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
     "key": "Game_FilterNames_Filter01",
     "english": "Monotone",
     "chinese": "单色"
@@ -76378,6 +76786,12 @@
     "key": "Game_CarClasses_Trofeo2005",
     "english": "Maserati Trofeo 2005",
     "chinese": "Maserati Trofeo 2005"
+  },
+  {
+    "table": "Game",
+    "key": "Game_CarClasses_FClassicGen5",
+    "english": "Formula Classic Gen5",
+    "chinese": "Formula Classic Gen5"
   },
   {
     "table": "Game",
@@ -84304,6 +84718,12 @@
     "key": "General_TrackDetails_Indianapolis2001RC",
     "english": "Indianapolis Motor Speedway Historic 2001 Road",
     "chinese": ""
+  },
+  {
+    "table": "General",
+    "key": "General_TrackDetails_IstanbulGP",
+    "english": "Istanbul Park GP",
+    "chinese": "Istanbul Park GP"
   },
   {
     "table": "General",
@@ -109453,6 +109873,12 @@
   },
   {
     "table": "RAC",
+    "key": "RAC_Controls_CallForTow",
+    "english": "Call For Tow",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
     "key": "RAC_UI_Pause",
     "english": "Pause",
     "chinese": "暂停"
@@ -110823,6 +111249,48 @@
     "table": "RAC",
     "key": "RAC_Compass_EastShort",
     "english": "E",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_VeryLow",
+    "english": "Very Low",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_Low",
+    "english": "Low",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_Standard",
+    "english": "Standard",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_High",
+    "english": "High",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_VeryHigh",
+    "english": "Very High",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_SurfaceGrip",
+    "english": "Surface Grip",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_SurfaceAbrasiveness",
+    "english": "Surface Abrasiveness",
     "chinese": ""
   },
   {

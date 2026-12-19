@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 """Runtime verification for the V4 static patch (run while the game is up).
 
-适用版本：2026-09-18 Steam 更新版（v1.6.9.96.3436）
-  AMS2.exe     原始 43,185,224 → 补丁后 43,187,712
-  AMS2AVX.exe  原始 42,980,424 → 补丁后 42,982,912
-（补丁地址 = 2026-09-12 版地址 + 0x150 / +0x140）
+适用版本：2026-12-18 Steam 更新版（v1.7.0.24.3539）
+  AMS2.exe     原始 43,256,904 → 补丁后 43,259,392
+  AMS2AVX.exe  原始 43,051,592 → 补丁后 43,054,080
+（非统一平移：相对 09-12 版 glyph 区 +0x126D0/+0x12840，fb 区 +0x6AA0/+0x6BA0）
 
 Checks:
   1. hooks live in memory (glyph-fb / E85C4E / fb-store / P4 sites + .zh2 code)
   2. slot table (.zh2 + 0x300): s12 / s17 / s31 是否已捕获中文字体
-  3. font registry（仅 AMS2.exe，地址按 .data 段位移推算，仅供参考）
+  3. font registry（可选；地址随版本变动较大，默认不启用）
 
 用法: python tools/verify_v4.py [ams2|avx]
 """
@@ -24,19 +24,19 @@ k32 = ctypes.windll.kernel32
 PROFILES = {
     "ams2": {
         "process": "ams2.exe",
-        "slots": 0x142F13300,          # .zh2 (RVA 0x2F13000) + 0x300
-        "hooks": ((0x140E8B091, 5, "glyph-fb"), (0x140E8B51E, 5, "E85C4E"),
-                  (0x140F08B42, 7, "fb-store"),
-                  (0x140F07B61, 5, "p4-cache"), (0x140F08A4F, 5, "p4-slot")),
-        "base_va": 0x142744A90,        # 字体注册表 vector（.data +0xA000 推算）
-        "count_va": 0x142744AB8,
+        "slots": 0x142F25300,          # .zh2 (RVA 0x2F25000) + 0x300
+        "hooks": ((0x140E9D611, 5, "glyph-fb"), (0x140E9DA9E, 5, "E85C4E"),
+                  (0x140F0F492, 7, "fb-store"),
+                  (0x140F0E4B1, 5, "p4-cache"), (0x140F0F39F, 5, "p4-slot")),
+        "base_va": None,
+        "count_va": None,
     },
     "avx": {
         "process": "ams2avx.exe",
-        "slots": 0x142EE1300,          # .zh2 (RVA 0x2EE1000) + 0x300
-        "hooks": ((0x140E830A1, 5, "glyph-fb"), (0x140E8352E, 5, "E85C4E"),
-                  (0x140F009C2, 7, "fb-store"),
-                  (0x140EFF9E1, 5, "p4-cache"), (0x140F008CF, 5, "p4-slot")),
+        "slots": 0x142EF4300,          # .zh2 (RVA 0x2EF4000) + 0x300
+        "hooks": ((0x140E957A1, 5, "glyph-fb"), (0x140E95C2E, 5, "E85C4E"),
+                  (0x140F07422, 7, "fb-store"),
+                  (0x140F06441, 5, "p4-cache"), (0x140F0732F, 5, "p4-slot")),
         "base_va": None,
         "count_va": None,
     },

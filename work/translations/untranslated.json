@@ -3331,6 +3331,90 @@
   },
   {
     "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickB",
+    "english": "Slick B (Hard)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickBRear",
+    "english": "Slick B (Hard)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickC",
+    "english": "Slick C (Medium)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickCRear",
+    "english": "Slick C (Medium)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickD",
+    "english": "Slick D (Soft)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageFormula1989SlickDRear",
+    "english": "Slick D (Soft)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1986Qual",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1986QualRear",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1988Qual",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1988QualRear",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1990Qual",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1990QualRear",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1991Qual",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_FormulaClassic1991QualRear",
+    "english": "Slick Qual",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
     "key": "Game_Monitor_CycleCamera",
     "english": "CYCLE CAMERA",
     "chinese": ""
@@ -5923,6 +6007,36 @@
   },
   {
     "table": "Game",
+    "key": "Game_UI_OpponentAggressionAI",
+    "english": "AI Aggression vs AI",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_UI_OpponentAggressionPlayer",
+    "english": "AI Aggression vs Player",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_UI_OpponentAggressionAIP",
+    "english": "AI Aggression (AI/P)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_UI_SkillDryWet",
+    "english": "Skill (Dry/Wet)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_UI_SkillThrottleBrake",
+    "english": "Skill (Traction/Brakes)",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
     "key": "Game_ProfileStats_BumperCamera",
     "english": "BUMPER CAMERA",
     "chinese": ""
@@ -8347,6 +8461,12 @@
   },
   {
     "table": "RAC",
+    "key": "RAC_Controls_CallForTow",
+    "english": "Call For Tow",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
     "key": "RAC_UI_8th",
     "english": "Gear 8",
     "chinese": ""
@@ -8931,6 +9051,48 @@
     "table": "RAC",
     "key": "RAC_Compass_EastShort",
     "english": "E",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_VeryLow",
+    "english": "Very Low",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_Low",
+    "english": "Low",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_Standard",
+    "english": "Standard",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_High",
+    "english": "High",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_VeryHigh",
+    "english": "Very High",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_SurfaceGrip",
+    "english": "Surface Grip",
+    "chinese": ""
+  },
+  {
+    "table": "RAC",
+    "key": "RAC_TrackGrip_SurfaceAbrasiveness",
+    "english": "Surface Abrasiveness",
     "chinese": ""
   }
 ]
