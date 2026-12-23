@@ -5,7 +5,7 @@ The user's Steam launch actually runs AMS2AVX.exe (AMS2.exe is a
 bootstrapper that re-launches AMS2AVX.exe on AVX-capable CPUs). This
 applies the same CJK-fallback patch to the AVX build.
 
-AVX addresses (2026-12-18 版 v1.7.0.24.3539；相对 09-12 版非统一平移：
+AVX addresses (2026-12-18 版 v1.7.0.24.3539；2026-12-19 小补丁 v1.7.0.25.3541 地址相同；相对 09-12 版非统一平移：
   GetGlyph/E85C10 区 +0x12840，fb-store/P4 区 +0x6BA0):
   GetGlyph            0x140E95720
   glyph-fb hook       0x140E957A1   (74 0A 0F B7 D7)
@@ -56,7 +56,7 @@ GLYPH_ENTRY_VA = ZH2_VA + 0x230
 MEASURE_ENTRY_VA = ZH2_VA + 0x240
 SLOTS_VA = ZH2_VA + 0x300
 
-# 2026-12-18 更新版（v1.7.0.24.3539，AMS2AVX.exe 43,051,592 字节）：非统一平移
+# 2026-12-18 更新版（v1.7.0.24.3539）：非统一平移；2026-12-19 小补丁（v1.7.0.25.3541）地址相同
 GLYPH_FB = 0x140E957A1
 E85C4E = 0x140E95C2E
 FB_STORE = 0x140F07422

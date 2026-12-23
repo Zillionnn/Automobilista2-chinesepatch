@@ -2,7 +2,7 @@
 """relocate_v4.py — 游戏更新后自动重定位 V4 字体补丁地址。
 
 用法:
-    python tools\\relocate_v4.py                        # 以 work/orig_20261218 为参照，对照游戏目录当前 exe
+    python tools\\relocate_v4.py                        # 以 work/orig_20261219 为参照，对照游戏目录当前 exe
     python tools\\relocate_v4.py --new <new.exe>        # 只分析一个 exe（按文件名含 AVX 与否选配置）
     python tools\\relocate_v4.py --new <new.exe> --old <old_original.exe>   # 指定旧原版作参照
 
@@ -13,7 +13,7 @@
        fb-store  `49 89 85 58 03 00 00`
   2. 计算 GLYPH_FB 差值 d_g 与 FB_STORE 差值 d_f。
      - d_g == d_f：整体平移，所有站点加 d_g。
-     - d_g != d_f：分区平移（2026-12-18 版就是这种情况）。GetGlyph/E85C10 区加 d_g；
+   - d_g != d_f：分区平移（2026-12-18 版就是这种情况；12-19 小补丁两区差值均为 0）。GetGlyph/E85C10 区加 d_g；
        fb-store 区加 d_f。
   3. 校验 GetGlyph / E85C10 入口 48 字节窗口与旧版逐字节一致；校验尾声/返回/递归等
      落点字节仍为原指令。
@@ -36,10 +36,10 @@ if hasattr(sys.stdout, "reconfigure"):
 BASE = 0x140000000
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = r"F:\SteamLibrary\steamapps\common\Automobilista 2"
-ORIG_DIR = os.path.join(ROOT, "work", "orig_20261218")
+ORIG_DIR = os.path.join(ROOT, "work", "orig_20261219")
 
-# 最近一版原版（2026-12-18 版，v1.7.0.24.3539）的 pristine exe 与常量。
-# 下一次游戏更新后，用它作参照；若 --old 给了别的原版，请同时改这些常量。
+# 最近一版原版（2026-12-19 小补丁版，v1.7.0.25.3541）的 pristine exe 与常量
+# （字体地址与 2026-12-18 版相同）。下次更新用它作参照；若 --old 给了别的原版，请同时改这些常量。
 CURRENT = {
     "AMS2.exe": {
         "path": os.path.join(ORIG_DIR, "AMS2.exe"),

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Runtime verification for the V4 static patch (run while the game is up).
 
-适用版本：2026-12-18 Steam 更新版（v1.7.0.24.3539）
+适用版本：2026-12-19 小补丁版（v1.7.0.25.3541）；字体补丁地址与 2026-12-18（v1.7.0.24.3539）相同
   AMS2.exe     原始 43,256,904 → 补丁后 43,259,392
   AMS2AVX.exe  原始 43,051,592 → 补丁后 43,054,080
 （非统一平移：相对 09-12 版 glyph 区 +0x126D0/+0x12840，fb 区 +0x6AA0/+0x6BA0）

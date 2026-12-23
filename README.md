@@ -8,8 +8,9 @@ Automobilista 2 简体中文本地化补丁，包含字体渲染修复和完整�
 
 ## 适用版本
 
-- 游戏版本：**2026-12-18 Steam 更新版（v1.7.0.24.3539，buildid 27514422）**
+- 游戏版本：**2026-12-19 小补丁版（v1.7.0.25.3541，buildid 27533203）**
   （原始文件大小：AMS2.exe 43,256,904、AMS2AVX.exe 43,051,592、Pakfiles\BOOTFLOW.bff 32,369,041）
+  小补丁只更新了两个 exe（字体代码与地址相对 12-18 版未变）；`BOOTFLOW.bff` 未被更新替换，沿用 12-18 汉化文本包。
 - AMS2.exe（非 AVX）与 AMS2AVX.exe（Steam 实际启动的，CPU 支持 AVX 时由 AMS2.exe 转启）
 - Steam 启动参数：`-novr -lang Chinese-Simple`
 - 地址表与"游戏更新后重新定位"方法：`deliverables/docs/addresses.md`
@@ -46,10 +47,10 @@ AMS2 的字体系统在渲染中文字符时显示为 `*`/方块，原因是多�
 4. **独立 `.zh2` PE 段** — 全部新代码放入追加段（RWX），杜绝旧版补丁代码重叠崩溃问题。
 5. 备份自动生成：`AMS2.exe.bak-v4-orig-<原始大小>-<SHA256前8位>`（按版本区分，仅首次创建；
    游戏更新后新原版不会被老备份挡住——9/18 版 AMS2.exe 与 9/12 版大小相同，只按大小会误判）。
-6. 版本绑定：补丁地址绑定游戏版本（当前 2026-12-18 / v1.7.0.24.3539，buildid 27514422）。
-   本次代码**不再整体平移**，相对 09-12 版分区重定位：AMS2.exe 的 GetGlyph/E85C10 区 +0x126D0、
-   fb-store/P4 区 +0x6AA0；AMS2AVX.exe 分别为 +0x12840、+0x6BA0。
-   游戏更新后必须先用 `tools/relocate_v4.py` 重新定位地址（详见 `deliverables/docs/addresses.md`）。
+6. 版本绑定：补丁地址绑定游戏版本（当前 2026-12-19 小补丁版 / v1.7.0.25.3541，buildid 27533203）。
+   该小补丁的字体代码地址与 12-18 版完全一致（relocate 差值 0，钩子/函数窗口/P4 调用点校验全过），
+   V4.5 仅用 V4.4.1 入口标记版补丁重打 exe。更早（12-18 vs 09-12）的分区重定位结论见
+   `deliverables/docs/addresses.md`。游戏更新后必须先用 `tools/relocate_v4.py` 重新定位地址。
 
 补丁脚本可重复运行（已打补丁自动跳过）；若游戏更新导致地址失效会**自动中止**而非写坏文件。
 
@@ -112,7 +113,7 @@ Credits 位于 `MenuSetup.bff`，无缺口，不需要替换。
 | 工具 | 用途 |
 |------|------|
 | `relocate_v4.py` | **游戏更新后**：以最近一版原版为参照，扫描特征字节、按区段计算差值、校验函数窗口与 P4 调用点、算新 .zh2 RVA，输出可直接粘贴的常量块 |
-| `patch_v4.py` / `patch_v4_avx.py` | 字体补丁（AMS2 / AMS2AVX，可重复运行，地址常量=2026-12-18 版） |
+| `patch_v4.py` / `patch_v4_avx.py` | 字体补丁（AMS2 / AMS2AVX，可重复运行，地址常量=2026-12-18 版；12-19 小补丁仍适用） |
 | `kap_all.py` | .bff 解包（RC4 解密 + zlib/Oodle 解压） |
 | `kap_repack.py` | .bff 回包（目录重加密 + zlib 压缩） |
 | `tdb_dump.py` | .tdb 解析导出多语言 TSV |
@@ -173,7 +174,7 @@ python tools\deploy.py --deploy
 - 大小与哈希都一致 → 只是被还原，重新覆盖 `deliverables/` 里的文件即可。
 - 不一致 → 新版本，**旧 exe 不能再用**（补丁地址失效），走下面流程。
   ⚠ 必须比哈希：历史上 9/18 版 `AMS2.exe` 与 9/12 版就曾**大小完全相同**（43,185,224）但内容不同；
-  本版（12-18）三个文件的大小和内容都变化，仍应以 `checksums.txt` 的 SHA256 为准。
+  12-19 小补丁的两个 exe 也与 12-18 原版**同为 43,256,904 / 43,051,592 字节但哈希不同**，务必以 `checksums.txt` 为准。
 
 **第 1 步：用 Steam 还原出新的原版文件**（旧 exe 已覆盖、且没有新原版备份时必需）
 
@@ -186,8 +187,8 @@ rem （会重新下载被改动的 exe / pak，本次约 120MB；153GB 的校验
 无弹窗、WER 无 APPCRASH）。看日志 `Documents\Automobilista 2\log\online.log`：
 
 ```
-[Session][BuildVerInject] SMSPHX.20260918.3436...   <-- exe 自带版本（旧）
-[Session][BuildVer]       SMSPHX.20261218.3539...   <-- 游戏内容版本（新；不一致 → 退出）
+[Session][BuildVerInject] SMSPHX.20261218.3539...   <-- 旧 exe 自带版本
+[Session][BuildVer]       SMSPHX.20261219.3541...   <-- 新游戏内容版本（不一致 → 退出）
 ```
 
 **第 2 步：重定位地址 + 重新打补丁**
@@ -195,9 +196,10 @@ rem （会重新下载被改动的 exe / pak，本次约 120MB；153GB 的校验
 ```cmd
 rem ① 自动重定位：以最近一版原版为参照，扫特征字节、按区段计算差值、校验函数窗口与 P4 调用点、算新 .zh2 RVA
 python tools\relocate_v4.py
-rem    本次（12-18 vs 09-12）实测：AMS2.exe glyph 区 +0x126D0 / fb-store 区 +0x6AA0；
-rem    AMS2AVX.exe glyph 区 +0x12840 / fb-store 区 +0x6BA0——不再是整体平移。
-rem    （GetGlyph/E85C10 入口 48 字节逐字节一致；P4 调用目标为新版 strcmp thunk）
+rem    2026-12-23 小补丁（v1.7.0.25.3541）实测：两区差值均为 0，字体地址与 12-18 版相同，直接重打即可；
+rem    更早 12-18 vs 09-12：AMS2.exe glyph 区 +0x126D0 / fb-store 区 +0x6AA0，
+rem    AMS2AVX.exe glyph 区 +0x12840 / fb-store 区 +0x6BA0——分区平移。
+rem    （每次都应重新跑 relocate_v4.py 校验，不要只凭经验复用地址）
 rem ② 按输出把常量写进 tools\patch_v4.py / patch_v4_avx.py（含 ZH2_RVA）
 rem ③ 打补丁（钩子字节不符会打印 ABORT 且完全不写盘，安全）
 python tools\patch_v4.py
@@ -214,7 +216,7 @@ rem    （12-18 更新时该文件有 27 条新增未翻译键，已按术语表
 rem ⑥ 重新打包并部署（自动备份新版原版 pak 到 work\deploy\backup\）
 python tools\deploy.py --deploy
 
-rem ⑦ 实测：启动游戏确认不再静默退出，并目视确认中文渲染（V1.7.0.24.3539 主菜单/自定义赛事界面全中文、无 * 与 UNTRANSLATED）
+rem ⑦ 实测：启动游戏确认正常，并目视确认中文渲染（V1.7.0.25.3541 主菜单全中文、无 UNTRANSLATED）
 ```
 
 **第 3 步：更新交付物**——把游戏目录的 `AMS2.exe`、`AMS2AVX.exe`、`Pakfiles\BOOTFLOW.bff`

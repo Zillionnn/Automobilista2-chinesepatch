@@ -1,8 +1,15 @@
 # 关键技术地址（V4 补丁）
 
-游戏版本：**2026-12-18 Steam 更新版（v1.7.0.24.3539，buildid 27514422）**。基址 0x140000000（无 ASLR，已验证）。
+游戏版本：**2026-12-19 小补丁版（v1.7.0.25.3541，buildid 27533203）**。基址 0x140000000（无 ASLR，已验证）。
 
-> **2026-12-18 更新重定位结论（当前）**
+> **2026-12-19 小补丁（V4.5，当前）**
+> - 相对 12-18 原版：**字体相关函数、钩子、P4 调用点逐字节相同**——`relocate_v4.py` 测得 glyph 区与
+>   fb-store 区差值均为 **0**，GetGlyph/E85C10 48B 窗口、三处钩子原字节、P4 两处调用点（thunk
+>   仍是 AMS2 0x141B91CA4 / AVX 0x141B5C5C4）、`.zh2` RVA 全部校验通过。因此只需重打 exe，文本包沿用。
+>   原始 exe SHA256：AMS2 `B273F62A4404…`、AVX `D3E7D382F058…`；补丁后见下方两表（`2BE5F561…` / `4694D8B2…`）。
+> - `BOOTFLOW.bff` 未被本次小补丁替换（仍是 12-18 文本结构，游戏目录内汉化包 SHA256 `90F716D0…`）。
+>
+> **2026-12-18 更新重定位结论（历史，字体地址在 12-19 小补丁仍适用）**
 > - 相对 2026-09-12 版，引擎代码**不再整体平移**，分成两段：
 >   - AMS2.exe：GetGlyph/E85C10 区 **+0x126D0**；fb-store/P4 strcmp 区 **+0x6AA0**
 >   - AMS2AVX.exe：GetGlyph/E85C10 区 **+0x12840**；fb-store/P4 strcmp 区 **+0x6BA0**
@@ -16,14 +23,14 @@
 >   `xor r10d,r10d`），共享例程按 `r10d` 判别调用路径，**不依赖 rdi/edi 的 bit31**。
 >   原因：E85C4E 入口的 rdi 是字形记录指针，其低 32 位 bit31 不保证为 1；旧判别会在
 >   指针 bit31=0 时误走 GetGlyph 路径，用错栈帧恢复（`add rsp,0x40` vs `0x20`），存在崩溃隐患。
->   当前修订 exe 的 SHA256 见下方两张表（AMS2 `657A6711…`、AVX `C42F4245…`）。
+>   V4.5 修订 exe 的 SHA256 见下方两张表（AMS2 `2BE5F561…`、AVX `4694D8B2…`）。
 > - ⚠ 判断版本请用 SHA256（`checksums.txt` 有原始哈希）；不要只比文件大小或时间戳。
 > - 历史：2026-09-18 版相对 09-12 版是整体平移（AMS2 +0x150 / AVX +0x140）；09-12 版相对
 >   1.6.9.91 是 AMS2 +0x5780 / AVX +0x56B0。
 
 ## AMS2.exe（非 AVX）
 
-| 项目 | 2026-12-18 地址 | 说明 |
+| 项目 | 2026-12-19 地址（同 12-18） | 说明 |
 |---|---|---|
 | GetGlyph | 0x140E9D590 | 字形查询主函数 |
 | glyph-fb 钩子 | 0x140E9D611 | 原字节 `74 0A 0F B7 D7` → `E9` GLYPH_ENTRY（0x142F25230，置 r10d=1） |
@@ -40,12 +47,12 @@
 | 亚洲回退字段 | obj+0x358 | 游戏自己的关联；空时走共享例程 |
 
 原始 43,256,904 → 补丁后 43,259,392 字节（SizeOfImage 0x2F25000 → 0x2F26000）。
-原始 SHA256 `E2F959D1558DF84F461C76F5E6807B358A25B18EA571F6DE2A11CCFE4F093970`；
-补丁后 SHA256（V4.4.1 当前）`657A6711BE1D9C3C66ABCE80378180DCAAF50E7630B232640FD46E0AFDBE50FB`。
+原始 SHA256（2026-12-19 小补丁）`B273F62A44046052EDA36BE1019A205E3811F4A6414905E406B152DC63E829BB`；
+补丁后 SHA256（V4.5 当前）`2BE5F56175EFD93A9964B6C0C70B30E76CC4314F252CD19028A4AA59383D7154`。
 
 ## AMS2AVX.exe（AVX 版，Steam 实际启动的）
 
-| 项目 | 2026-12-18 地址 |
+| 项目 | 2026-12-19 地址（同 12-18） |
 |---|---|
 | GetGlyph | 0x140E95720 |
 | glyph-fb 钩子 | 0x140E957A1（`74 0A 0F B7 D7`）→ `E9` GLYPH_ENTRY（0x142EF4230，置 r10d=1） |
@@ -59,8 +66,8 @@
 | 启动引导器 | AMS2.exe 检测 CPU 支持 AVX 即转启 AMS2AVX.exe 并退出 |
 
 原始 43,051,592 → 补丁后 43,054,080 字节（SizeOfImage 0x2EF4000 → 0x2EF5000）。
-原始 SHA256 `42E6D5263F8D0E039AE0D5A82D8B5D343BCFD2596AE7C215A373125842FB0ACE`；
-补丁后 SHA256（V4.4.1 当前）`C42F424510E751BF90B6332FB42ABC8740CE5E893C287B589665ECB58DD33DD3`。
+原始 SHA256（2026-12-19 小补丁）`D3E7D382F058D2C258CA36108FB849ADEECD72DF0AF15B6D034913484892ACED`；
+补丁后 SHA256（V4.5 当前）`4694D8B2726BB56EAA87F10D5F62426ACC5314FA4BA7CA1143E0D721C457A038`。
 
 ## 与旧版 V4 的差异（P4 helper 位置）
 
@@ -99,7 +106,7 @@ ret0: 按 r10d 标记分别 jmp 到原版返回 0 路径
 
 ```cmd
 rem 0. 先用 Steam「验证游戏文件完整性」还原被覆盖的文件（拿到新原版 exe）
-rem 1. 自动重定位：以最近一版原版（当前 work\orig_20261218\）为参照，
+rem 1. 自动重定位：以最近一版原版（当前 work\orig_20261219\）为参照，
 rem    扫描特征字节、按区段计算差值、校验函数窗口与 P4 调用点、算新 .zh2 RVA
 python tools\relocate_v4.py
 rem 2. 按输出的常量块更新 tools\patch_v4.py / tools\patch_v4_avx.py
@@ -113,7 +120,7 @@ python tools\patch_v4_avx.py
 - E85C4E：`48 8B 8B 58 03 00 00 48 85 C9 74 12`（唯一命中，钩子在匹配起点 +7）
 - fb-store：`49 89 85 58 03 00 00`（唯一命中）
 
-定位规则（本次 2026-12-18 即按此完成）：
+定位规则（2026-12-18 更新按此完成；2026-12-19 小补丁两区差值均为 0，结果为整体平移到同一地址）：
 - 先算 GLYPH_FB 与 FB_STORE 的字节命中差值。**若两者相同 = 整体平移**，直接对所有站点加同一差值；
   **若不同 = 分区平移**，GetGlyph/E85C10 区（含 GetGlyph 入口、尾声、ret0、E85C10 递归/ret0）
   加 GLYPH_FB 差值，fb-store/P4 区加 FB_STORE 差值。
@@ -144,7 +151,8 @@ WER 里也查不到 APPCRASH。判定方法看游戏日志
 ```
 
 `BuildVerInject` 与 `BuildVer` 不一致即代表 exe 版本落后，必须重新打补丁。
-2026-12-18 正常版本的两者都是 `SMSPHX.20261218.3539.BLDA000.IP00`（`BuildVerSimple` = v1.7.0.24.3539）。
+2026-12-18 正常版本的两者都是 `SMSPHX.20261218.3539.BLDA000.IP00`（`BuildVerSimple` = v1.7.0.24.3539）；
+2026-12-19 小补丁正常版本的两者都是 `SMSPHX.20261219.3541.BLDA000.IP00`（`BuildVerSimple` = v1.7.0.25.3541）。
 
 ## 崩溃历史（避免重蹈覆辙）
 
@@ -160,13 +168,15 @@ WER 里也查不到 APPCRASH。判定方法看游戏日志
 
 ## 文本汉化（BOOTFLOW.bff）
 
-- BOOTFLOW.bff 目录密钥：`5RHFHER9G72eQGlkxhFMln`（kap_all.py 自动扫描；2026-12-18 版未变）
+- BOOTFLOW.bff 目录密钥：`5RHFHER9G72eQGlkxhFMln`（kap_all.py 自动扫描；2026-12-18 版与 12-19 小补丁均未变）
 - 含 11 个 .tdb 文本表（file_0035~0045），Chinese-Simple 语言块条目值格式：
   - 正常译文：UTF-16LE 文本
   - 未翻译占位：`UNTRANSLATED (hash): KeyName`
 - **2026-12-18 版文本表（共 18,331 键）**：
   Game 7427 / Drivers 4257 / Pit 2604 / Career 1132 / General 973 / Platform 874 / RAC 672 /
   Online 160 / ChatFilter 103 / VehicleDetails 82 / Presence 47。
+- 2026-12-19 小补丁**未替换 `BOOTFLOW.bff`**（游戏目录仍为 12-18 部署的汉化包，SHA256 `90F716D0…`），
+  11 表 18,331 键沿用；本次只重打两个 exe，无需重新解包/回包文本。
 - 相对 2026-09-18 版的键集合变化：**新增 97 键**（Drivers +67、Game +20、Career +1、General +1、RAC +8），
   **删除 19 个旧 Drivers 车手键**；共同键的 English / Chinese-Simple 原值均无变化。
   - 新增 97 键中 70 条为自带原名中文的专有名词（车手名、Formula Classic Gen5、Istanbul Park GP 等），

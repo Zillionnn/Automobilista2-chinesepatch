@@ -23,8 +23,9 @@ can never overlap anything):
   .text VSize 修补）。
   2026-12-18 更新（v1.7.0.24.3539）：各段非统一平移——相对 09-12 版，
   GetGlyph/E85C10 区 +0x126D0，fb-store/P4 区 +0x6AA0；按特征字节逐站点定位。
+  2026-12-19 小补丁（v1.7.0.25.3541）：字体相关地址与上一版逐字节相同，常量不变。
 
-Hooks (2026-12-18 版地址):
+Hooks (2026-12-18 版地址，12-19 小补丁相同):
   0x140E9D611  glyph-fb   (74 0A 0F B7 D7) -> E9 GLYPH_ENTRY_VA   [only when +0x358==0]
   0x140E9DA9E  E85C10 fb  (48 85 C9 74 12) -> E9 MEASURE_ENTRY_VA [rcx=[rbx+0x358] preset]
   0x140F0F492  fb-store   (49 89 85 58 03 00 00) -> E9 stub + 2 NOP
@@ -67,13 +68,13 @@ def _sha8(path):
 BAK = "%s.bak-v4-orig-%d-%s" % (EXE, os.path.getsize(EXE), _sha8(EXE))
 
 # ---------- constants ----------
-# 游戏版本：2026-12-18 Steam 更新版（v1.7.0.24.3539，AMS2.exe 43,256,904 字节）
+# 游戏版本：2026-12-18 更新版（v1.7.0.24.3539）；2026-12-19 小补丁（v1.7.0.25.3541）地址相同
 # 非统一平移：相对 09-12 版 GetGlyph/E85C10 区 +0x126D0，fb-store/P4 区 +0x6AA0。
 # GetGlyph/E85C10 入口 48 字节窗口逐字节一致；P4 调用点由 strcmp thunk 反查确认。
 P4_CALL1_VA = 0x140F0E4B1
 P4_CALL2_VA = 0x140F0F39F
 
-ZH2_RVA = 0x2F25000          # 2026-12-18 版 SizeOfImage（原 .bind 之后）
+ZH2_RVA = 0x2F25000          # 2026-12-18 版 SizeOfImage；12-19 小补丁相同（原 .bind 之后）
 ZH2_VA = 0x140000000 + ZH2_RVA
 ZH2_RAWSIZE = 0x800
 SHARED_VA = ZH2_VA + 0x000
