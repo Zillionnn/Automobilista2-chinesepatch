@@ -1357,6 +1357,18 @@
   },
   {
     "table": "Game",
+    "key": "Game_MainMenu_MandatoryPitStopSwitchCompound",
+    "english": "Mandatory Pit Stop Switch Compound",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_MainMenu_SwitchCompound",
+    "english": "Switch Compound",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
     "key": "Game_Buttons_TestDay",
     "english": "TEST DAY",
     "chinese": ""
@@ -6361,6 +6373,12 @@
   },
   {
     "table": "Game",
+    "key": "Game_HelpText_MandatoryPitstopSwitchCompound",
+    "english": "When enabled, the stop must include a change to a diffrent dry compound if one is available to count as a valid mandatory stop.     Running any kind of wet or intermediate tyre during the race removes the requirement to run multiple dry compounds.",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
     "key": "Game_TrackFilters_Grade1",
     "english": "Grade 1",
     "chinese": ""
@@ -7503,6 +7521,12 @@
     "table": "General",
     "key": "General_TrackDetails_Indianapolis2001RC",
     "english": "Indianapolis Motor Speedway Historic 2001 Road",
+    "chinese": ""
+  },
+  {
+    "table": "General",
+    "key": "General_TrackDetails_LeMans24h1971",
+    "english": "Le Mans 24hr Historic 1971",
     "chinese": ""
   },
   {

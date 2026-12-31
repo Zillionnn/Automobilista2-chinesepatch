@@ -10,7 +10,7 @@ Diagnosis (from crash dumps AMS2.exe.*.dmp, e.g. 0xCB2E57CF NX fault):
 
 V4 layout (all new code goes into an appended RWX section ".zh2" so it
 can never overlap anything):
-  .zh2 @ VA 0x142F25000 (RVA 0x2F25000), RawOff after file end, 0x800 B:
+  .zh2 @ VA 0x142F28000 (RVA 0x2F28000), RawOff after file end, 0x800 B:
     +0x000  shared routine (107 B): GetGlyph-fallback + E85C10-fallback
     +0x080  stub (49 B): fb-store capture -> tier slots
     +0x100  P4 variant-tolerant strcmp helper (303 B)
@@ -24,13 +24,15 @@ can never overlap anything):
   2026-12-18 更新（v1.7.0.24.3539）：各段非统一平移——相对 09-12 版，
   GetGlyph/E85C10 区 +0x126D0，fb-store/P4 区 +0x6AA0；按特征字节逐站点定位。
   2026-12-19 小补丁（v1.7.0.25.3541）：字体相关地址与上一版逐字节相同，常量不变。
+  2026-12-30 大更新（v1.7.1.0.3567）：整体平移——相对 12-19 版全部 +0x1F00，
+  .zh2 RVA 0x2F28000；GetGlyph/E85C10 窗口、fb-store、P4 调用点全部校验通过。
 
-Hooks (2026-12-18 版地址，12-19 小补丁相同):
-  0x140E9D611  glyph-fb   (74 0A 0F B7 D7) -> E9 GLYPH_ENTRY_VA   [only when +0x358==0]
-  0x140E9DA9E  E85C10 fb  (48 85 C9 74 12) -> E9 MEASURE_ENTRY_VA [rcx=[rbx+0x358] preset]
-  0x140F0F492  fb-store   (49 89 85 58 03 00 00) -> E9 stub + 2 NOP
-  0x140F0E4B1  P4 cache strcmp   -> E8 helper
-  0x140F0F39F  P4 slot strcmp    -> E8 helper
+Hooks (2026-12-30 版地址):
+  0x140E9F511  glyph-fb   (74 0A 0F B7 D7) -> E9 GLYPH_ENTRY_VA   [only when +0x358==0]
+  0x140E9F99E  E85C10 fb  (48 85 C9 74 12) -> E9 MEASURE_ENTRY_VA [rcx=[rbx+0x358] preset]
+  0x140F11392  fb-store   (49 89 85 58 03 00 00) -> E9 stub + 2 NOP
+  0x140F103B1  P4 cache strcmp   -> E8 helper
+  0x140F1129F  P4 slot strcmp    -> E8 helper
 
 Entry trampolines tag the caller path in r10d (a volatile register, never used
 after these hook sites): GLYPH_ENTRY sets r10d=1, MEASURE_ENTRY zeroes r10d.
@@ -45,12 +47,12 @@ done:
   test rcx,rcx ; jz ret0
   test r10d,r10d ; jz measure      ; dispatch on entry-trampoline tag
   glyph: movzx edx,di ; call GetGlyph ; jmp GetGlyph-epilogue
-  measure: jmp 0x140E9DAA3         ; original tail-recursion into E85C10
-  ret0:  jmp 0x140E9D61D / 0x140E9DAB5 depending on entry
+  measure: jmp 0x140E9F9A3         ; original tail-recursion into E85C10
+  ret0:  jmp 0x140E9F51D / 0x140E9F9B5 depending on entry
 
 Stub (r13=slot font, rax=asian font just loaded by fallback):
   mov [r13+0x358],rax              ; original instruction (kept)
-  tier = f([r13+0x44]);  slots[tier] = rax ; jmp 0x140F0F499 (lock inc)
+  tier = f([r13+0x44]);  slots[tier] = rax ; jmp 0x140F11399 (lock inc)
 
 Run with the game CLOSED.
 """
@@ -68,13 +70,13 @@ def _sha8(path):
 BAK = "%s.bak-v4-orig-%d-%s" % (EXE, os.path.getsize(EXE), _sha8(EXE))
 
 # ---------- constants ----------
-# 游戏版本：2026-12-18 更新版（v1.7.0.24.3539）；2026-12-19 小补丁（v1.7.0.25.3541）地址相同
-# 非统一平移：相对 09-12 版 GetGlyph/E85C10 区 +0x126D0，fb-store/P4 区 +0x6AA0。
+# 游戏版本：2026-12-30 大更新（v1.7.1.0.3567；AMS2.exe 43,267,144 字节）
+# 相对 12-19 原版整体平移 +0x1F00（glyph 与 fb-store 两区差值相同）。
 # GetGlyph/E85C10 入口 48 字节窗口逐字节一致；P4 调用点由 strcmp thunk 反查确认。
-P4_CALL1_VA = 0x140F0E4B1
-P4_CALL2_VA = 0x140F0F39F
+P4_CALL1_VA = 0x140F103B1
+P4_CALL2_VA = 0x140F1129F
 
-ZH2_RVA = 0x2F25000          # 2026-12-18 版 SizeOfImage；12-19 小补丁相同（原 .bind 之后）
+ZH2_RVA = 0x2F28000          # 2026-12-30 版 SizeOfImage（原 .bind 之后）
 ZH2_VA = 0x140000000 + ZH2_RVA
 ZH2_RAWSIZE = 0x800
 SHARED_VA = ZH2_VA + 0x000
@@ -84,15 +86,15 @@ GLYPH_ENTRY_VA = ZH2_VA + 0x230
 MEASURE_ENTRY_VA = ZH2_VA + 0x240
 SLOTS_VA = ZH2_VA + 0x300
 
-GLYPH_FB = 0x140E9D611
-E85C4E = 0x140E9DA9E
-FB_STORE = 0x140F0F492
-FB_NEXT = 0x140F0F499
-GETGLYPH = 0x140E9D590
-GLYPH_TAIL = 0x140E9D61F
-GLYPH_RET0 = 0x140E9D61D
-E85C10_RECURSE = 0x140E9DAA3
-E85C10_RET0 = 0x140E9DAB5
+GLYPH_FB = 0x140E9F511
+E85C4E = 0x140E9F99E
+FB_STORE = 0x140F11392
+FB_NEXT = 0x140F11399
+GETGLYPH = 0x140E9F490
+GLYPH_TAIL = 0x140E9F51F
+GLYPH_RET0 = 0x140E9F51D
+E85C10_RECURSE = 0x140E9F9A3
+E85C10_RET0 = 0x140E9F9B5
 
 
 def rel_jmp(to_va, from_va):

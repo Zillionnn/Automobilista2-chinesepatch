@@ -47665,6 +47665,18 @@
   },
   {
     "table": "Game",
+    "key": "Game_MainMenu_MandatoryPitStopSwitchCompound",
+    "english": "Mandatory Pit Stop Switch Compound",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_MainMenu_SwitchCompound",
+    "english": "Switch Compound",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
     "key": "Game_Buttons_back",
     "english": "Back",
     "chinese": "返回"
@@ -57952,6 +57964,30 @@
     "key": "Game_Tyre_FormulaClassic1991QualRear",
     "english": "Slick Qual",
     "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageS51971Slick",
+    "english": "Slick",
+    "chinese": "热熔胎"
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageS51971SlickRear",
+    "english": "Slick",
+    "chinese": "热熔胎"
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageS51971Wet",
+    "english": "Wet",
+    "chinese": "雨胎"
+  },
+  {
+    "table": "Game",
+    "key": "Game_Tyre_VintageS51971WetRear",
+    "english": "Wet",
+    "chinese": "雨胎"
   },
   {
     "table": "Game",
@@ -73520,7 +73556,7 @@
   {
     "table": "Game",
     "key": "Game_HelpText_MandatoryPitstop",
-    "english": "Choose whether to enable or disable a Mandatory Pit stop for your race.",
+    "english": "Choose whether to enable or disable a mandatory pit stop for your race.    When additoinal mandatory pit stop rules such as minimum tyres are enabled, they must all be completed within a single pit stop to avoid penalty. Additional work may be completed during the mandatory stop and additional stops are permitted, subject to the normal racing rules of the session.",
     "chinese": "选择开启或关闭赛事中的强制停站。"
   },
   {
@@ -75789,6 +75825,12 @@
     "table": "Game",
     "key": "Game_HelpText_StintLimit",
     "english": "The Stint Limit sets the maximum number of times a driver may leave the pits to set laps on track before they are locked to the garage.    New stints can be started by passing through the pit lane or returning to the garage.    Exceeding the Stint Limit at any time will result in disqualification from the session.",
+    "chinese": ""
+  },
+  {
+    "table": "Game",
+    "key": "Game_HelpText_MandatoryPitstopSwitchCompound",
+    "english": "When enabled, the stop must include a change to a diffrent dry compound if one is available to count as a valid mandatory stop.     Running any kind of wet or intermediate tyre during the race removes the requirement to run multiple dry compounds.",
     "chinese": ""
   },
   {
@@ -84727,6 +84769,12 @@
   },
   {
     "table": "General",
+    "key": "General_TrackDetails_LeMans24h1971",
+    "english": "Le Mans 24hr Historic 1971",
+    "chinese": ""
+  },
+  {
+    "table": "General",
     "key": "General_MotorsportPresets_RallyCross",
     "english": "RALLYCROSS",
     "chinese": "场地拉力赛"
@@ -85150,6 +85198,12 @@
     "key": "General_MotorsportPresets_StockUSAGen3",
     "english": "Stock USA Gen3",
     "chinese": "Stock USA Gen3"
+  },
+  {
+    "table": "General",
+    "key": "General_MotorsportPresets_S5",
+    "english": "S5",
+    "chinese": "S5"
   },
   {
     "table": "Online",
