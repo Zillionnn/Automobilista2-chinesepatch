@@ -8,9 +8,10 @@ Automobilista 2 简体中文本地化补丁，包含字体渲染修复和完整�
 
 ## 适用版本
 
-- 游戏版本：**2026-12-19 小补丁版（v1.7.0.25.3541，buildid 27533203）**
-  （原始文件大小：AMS2.exe 43,256,904、AMS2AVX.exe 43,051,592、Pakfiles\BOOTFLOW.bff 32,369,041）
-  小补丁只更新了两个 exe（字体代码与地址相对 12-18 版未变）；`BOOTFLOW.bff` 未被更新替换，沿用 12-18 汉化文本包。
+- 游戏版本：**2026-12-30 大更新版（v1.7.1.0.3567，buildid 27797069）**
+  （原始文件大小：AMS2.exe 43,267,144、AMS2AVX.exe 43,061,832、Pakfiles\BOOTFLOW.bff 32,375,185）
+  大更新同时更换了两个 exe 与 `BOOTFLOW.bff`：字体代码整体后移（AMS2 +0x1F00、AVX +0x1FF0），
+  文本表新增 9 个键并补译；V4.6 已重新打补丁、重解包回包并部署。
 - AMS2.exe（非 AVX）与 AMS2AVX.exe（Steam 实际启动的，CPU 支持 AVX 时由 AMS2.exe 转启）
 - Steam 启动参数：`-novr -lang Chinese-Simple`
 - 地址表与"游戏更新后重新定位"方法：`deliverables/docs/addresses.md`
@@ -47,9 +48,9 @@ AMS2 的字体系统在渲染中文字符时显示为 `*`/方块，原因是多�
 4. **独立 `.zh2` PE 段** — 全部新代码放入追加段（RWX），杜绝旧版补丁代码重叠崩溃问题。
 5. 备份自动生成：`AMS2.exe.bak-v4-orig-<原始大小>-<SHA256前8位>`（按版本区分，仅首次创建；
    游戏更新后新原版不会被老备份挡住——9/18 版 AMS2.exe 与 9/12 版大小相同，只按大小会误判）。
-6. 版本绑定：补丁地址绑定游戏版本（当前 2026-12-19 小补丁版 / v1.7.0.25.3541，buildid 27533203）。
-   该小补丁的字体代码地址与 12-18 版完全一致（relocate 差值 0，钩子/函数窗口/P4 调用点校验全过），
-   V4.5 仅用 V4.4.1 入口标记版补丁重打 exe。更早（12-18 vs 09-12）的分区重定位结论见
+6. 版本绑定：补丁地址绑定游戏版本（当前 2026-12-30 大更新版 / v1.7.1.0.3567，buildid 27797069）。
+   相对 12-19 版**整体平移**：AMS2.exe **+0x1F00**、AMS2AVX.exe **+0x1FF0**（GetGlyph/E85C10 窗口、
+   钩子原字节、P4 调用点与 `.zh2` RVA 均已校验）。更早的重定位历史见
    `deliverables/docs/addresses.md`。游戏更新后必须先用 `tools/relocate_v4.py` 重新定位地址。
 
 补丁脚本可重复运行（已打补丁自动跳过）；若游戏更新导致地址失效会**自动中止**而非写坏文件。
@@ -79,31 +80,32 @@ AMS2 的字体系统在渲染中文字符时显示为 `*`/方块，原因是多�
 
 ## 翻译覆盖
 
-包内 BOOTFLOW.bff 的 11 个文本表（共 18,331 键）Chinese-Simple 全部为中文、无 `UNTRANSLATED`：
+包内 BOOTFLOW.bff 的 11 个文本表（共 18,340 键）Chinese-Simple 全部为中文、无 `UNTRANSLATED`：
 
 | 表名 | 总键数 | 覆盖率 |
 |------|--------|--------|
-| Game | 7427 | 100% |
+| Game | 7434 | 100% |
 | Drivers | 4257 | 100% |
 | Pit | 2604 | 100% |
 | Career | 1132 | 100% |
-| General | 973 | 100% |
+| General | 975 | 100% |
 | Platform | 874 | 100% |
 | RAC | 672 | 100% |
 | Online | 160 | 100% |
 | ChatFilter | 103 | 100% |
 | VehicleDetails | 82 | 100% |
 | Presence | 47 | 100% |
-| **合计** | **18,331** | **100%** |
+| **合计** | **18,340** | **100%** |
 
-本次更新后清零的原版 `UNTRANSLATED` 缺口：**1,516 条**
-（Game 1113、RAC 228、General 138、Platform 32、Pit 4、Presence 1）。
-2026-12-18 版相对 09-18 版：新增 97 键、删除 19 个旧车手键；共同键的英文/中文原值无变化。
-新增键中 70 个为自带原文的专有名词（车手名、Formula Classic Gen5、Istanbul Park GP 等），其余 27 个
-原版为 `UNTRANSLATED`，已补译进 `translations.json`：Game 19 条（1989 复古 F1 轮胎配方 14 条
-`光头胎 B（硬）/C（中）/D（软）`、`排时光头胎`，AI 设置 5 条 `AI 对 AI 的攻击性`、
-`AI 对玩家的攻击性`、`AI 攻击性（AI/玩家）`、`技术（干/湿）`、`技术（牵引力/刹车）`）；
-RAC 8 条（`呼叫拖车`，赛道抓地力 `极低/低/标准/高/极高`、`路面抓地力`、`路面磨损性`）。
+本次更新后清零的原版 `UNTRANSLATED` 缺口：**1,520 条**
+（Game 1116、RAC 228、General 139、Platform 32、Pit 4、Presence 1）。
+2026-12-30 大更新相对 12-18/19 版（原 18,331 键）：新增 9 键（Game +7、General +2），无删除；
+共同键仅 `Game_HelpText_MandatoryPitstop` 英文扩写，其译文已同步重写。处理明细：
+- Game 新增 7 键中 3 条原版缺中文，已补译：`强制进站更换轮胎配方`、`更换轮胎配方`、新规则完整帮助文本；
+  另外 4 条 1971 S5 轮胎（`Game_Tyre_VintageS51971Slick/Wet` 及 Rear）原版带中文，但按术语表把
+  Slick 覆写为「光头胎」（原版为「热熔胎」）、Wet 为「雨胎」。另重译扩写的强制进站帮助文本全文。
+- General 新增 2 键：`Le Mans 24hr Historic 1971`（按专有名词策略保留原名）、`S5`（原版自带）。
+历史：12-18 版相对 09-18 版新增 97 键、删 19 个旧车手键（补译 27 条），共 18,331 键。
 
 其余表（Credits 305、SetupEngineer 161、Splash 14）游戏原版自带完整中文：
 Credits 位于 `MenuSetup.bff`，无缺口，不需要替换。
@@ -113,7 +115,7 @@ Credits 位于 `MenuSetup.bff`，无缺口，不需要替换。
 | 工具 | 用途 |
 |------|------|
 | `relocate_v4.py` | **游戏更新后**：以最近一版原版为参照，扫描特征字节、按区段计算差值、校验函数窗口与 P4 调用点、算新 .zh2 RVA，输出可直接粘贴的常量块 |
-| `patch_v4.py` / `patch_v4_avx.py` | 字体补丁（AMS2 / AMS2AVX，可重复运行，地址常量=2026-12-18 版；12-19 小补丁仍适用） |
+| `patch_v4.py` / `patch_v4_avx.py` | 字体补丁（AMS2 / AMS2AVX，可重复运行，地址常量=2026-12-30 大更新版） |
 | `kap_all.py` | .bff 解包（RC4 解密 + zlib/Oodle 解压） |
 | `kap_repack.py` | .bff 回包（目录重加密 + zlib 压缩） |
 | `tdb_dump.py` | .tdb 解析导出多语言 TSV |
@@ -166,7 +168,7 @@ python tools\deploy.py --deploy
   `kap_all.py` 解包 → `tdb_dump.py` → `tdb_extract.py` → `check_missing.py` 列出新键
   → 补进 translations.json → `deploy.py --deploy`。详见"游戏更新后如何恢复"。
 
-## 游戏更新后如何恢复（2026-12-18 更新已按此流程验证）
+## 游戏更新后如何恢复（2026-12-30 大更新已按此流程验证）
 
 **第 0 步：判断游戏是否真的更新了**——比对原始文件大小 **和 SHA256**
 （`deliverables/docs/checksums.txt` 有记录）：
@@ -175,6 +177,7 @@ python tools\deploy.py --deploy
 - 不一致 → 新版本，**旧 exe 不能再用**（补丁地址失效），走下面流程。
   ⚠ 必须比哈希：历史上 9/18 版 `AMS2.exe` 与 9/12 版就曾**大小完全相同**（43,185,224）但内容不同；
   12-19 小补丁的两个 exe 也与 12-18 原版**同为 43,256,904 / 43,051,592 字节但哈希不同**，务必以 `checksums.txt` 为准。
+  12-30 大更新的两个 exe 与 `BOOTFLOW.bff` 大小、哈希都与上一版不同（见最新 `checksums.txt`）。
 
 **第 1 步：用 Steam 还原出新的原版文件**（旧 exe 已覆盖、且没有新原版备份时必需）
 
@@ -187,8 +190,8 @@ rem （会重新下载被改动的 exe / pak，本次约 120MB；153GB 的校验
 无弹窗、WER 无 APPCRASH）。看日志 `Documents\Automobilista 2\log\online.log`：
 
 ```
-[Session][BuildVerInject] SMSPHX.20261218.3539...   <-- 旧 exe 自带版本
-[Session][BuildVer]       SMSPHX.20261219.3541...   <-- 新游戏内容版本（不一致 → 退出）
+[Session][BuildVerInject] SMSPHX.20261219.3541...   <-- 旧 exe 自带版本
+[Session][BuildVer]       SMSPHX.20261230.3567...   <-- 新游戏内容版本（不一致 → 退出）
 ```
 
 **第 2 步：重定位地址 + 重新打补丁**
@@ -196,9 +199,9 @@ rem （会重新下载被改动的 exe / pak，本次约 120MB；153GB 的校验
 ```cmd
 rem ① 自动重定位：以最近一版原版为参照，扫特征字节、按区段计算差值、校验函数窗口与 P4 调用点、算新 .zh2 RVA
 python tools\relocate_v4.py
-rem    2026-12-23 小补丁（v1.7.0.25.3541）实测：两区差值均为 0，字体地址与 12-18 版相同，直接重打即可；
-rem    更早 12-18 vs 09-12：AMS2.exe glyph 区 +0x126D0 / fb-store 区 +0x6AA0，
-rem    AMS2AVX.exe glyph 区 +0x12840 / fb-store 区 +0x6BA0——分区平移。
+rem    2026-12-30 大更新（v1.7.1.0.3567）实测：glyph 与 fb-store 两区差值相同，整体平移——
+rem    AMS2.exe +0x1F00、AMS2AVX.exe +0x1FF0；.zh2 RVA 0x2F28000 / 0x2EF6000。
+rem    历史：12-23 小补丁差值 0；12-18 vs 09-12 分区平移（AMS2 +0x126D0/+0x6AA0；AVX +0x12840/+0x6BA0）。
 rem    （每次都应重新跑 relocate_v4.py 校验，不要只凭经验复用地址）
 rem ② 按输出把常量写进 tools\patch_v4.py / patch_v4_avx.py（含 ZH2_RVA）
 rem ③ 打补丁（钩子字节不符会打印 ABORT 且完全不写盘，安全）
@@ -212,11 +215,11 @@ python tools\tdb_extract.py
 python tools\check_missing.py
 
 rem ⑤ 把 need_translation.json 里的新键翻译后补进 translations.json
-rem    （12-18 更新时该文件有 27 条新增未翻译键，已按术语表补译；其余 1,489 条复用原有译文）
+rem    （12-30 更新时该文件新增 4 条缺译键、覆写 4 条 S5 轮胎、重译 1 条扩写的帮助文本；其余沿用原译文）
 rem ⑥ 重新打包并部署（自动备份新版原版 pak 到 work\deploy\backup\）
 python tools\deploy.py --deploy
 
-rem ⑦ 实测：启动游戏确认正常，并目视确认中文渲染（V1.7.0.25.3541 主菜单全中文、无 UNTRANSLATED）
+rem ⑦ 实测：启动游戏确认正常，并目视确认中文渲染（V1.7.1.0.3567 设置页/主菜单全中文、无 UNTRANSLATED）
 ```
 
 **第 3 步：更新交付物**——把游戏目录的 `AMS2.exe`、`AMS2AVX.exe`、`Pakfiles\BOOTFLOW.bff`

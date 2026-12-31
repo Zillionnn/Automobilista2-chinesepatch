@@ -2,7 +2,7 @@
 """relocate_v4.py — 游戏更新后自动重定位 V4 字体补丁地址。
 
 用法:
-    python tools\\relocate_v4.py                        # 以 work/orig_20261219 为参照，对照游戏目录当前 exe
+    python tools\\relocate_v4.py                        # 以 work/orig_20261231 为参照，对照游戏目录当前 exe
     python tools\\relocate_v4.py --new <new.exe>        # 只分析一个 exe（按文件名含 AVX 与否选配置）
     python tools\\relocate_v4.py --new <new.exe> --old <old_original.exe>   # 指定旧原版作参照
 
@@ -13,7 +13,7 @@
        fb-store  `49 89 85 58 03 00 00`
   2. 计算 GLYPH_FB 差值 d_g 与 FB_STORE 差值 d_f。
      - d_g == d_f：整体平移，所有站点加 d_g。
-   - d_g != d_f：分区平移（2026-12-18 版就是这种情况；12-19 小补丁两区差值均为 0）。GetGlyph/E85C10 区加 d_g；
+   - d_g != d_f：分区平移（2026-12-18 版就是这种情况；12-19 两区差值为 0；12-30 整体 +0x1F00/+0x1FF0）。GetGlyph/E85C10 区加 d_g；
        fb-store 区加 d_f。
   3. 校验 GetGlyph / E85C10 入口 48 字节窗口与旧版逐字节一致；校验尾声/返回/递归等
      落点字节仍为原指令。
@@ -36,38 +36,38 @@ if hasattr(sys.stdout, "reconfigure"):
 BASE = 0x140000000
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = r"F:\SteamLibrary\steamapps\common\Automobilista 2"
-ORIG_DIR = os.path.join(ROOT, "work", "orig_20261219")
+ORIG_DIR = os.path.join(ROOT, "work", "orig_20261231")
 
-# 最近一版原版（2026-12-19 小补丁版，v1.7.0.25.3541）的 pristine exe 与常量
-# （字体地址与 2026-12-18 版相同）。下次更新用它作参照；若 --old 给了别的原版，请同时改这些常量。
+# 最近一版原版（2026-12-30 大更新版，v1.7.1.0.3567）的 pristine exe 与常量
+# （相对 12-19 原版整体平移 +0x1F00 / +0x1FF0）。下次更新用它作参照；若 --old 给了别的原版，请同时改这些常量。
 CURRENT = {
     "AMS2.exe": {
         "path": os.path.join(ORIG_DIR, "AMS2.exe"),
-        "GLYPH_FB": 0x140E9D611,
-        "E85C4E": 0x140E9DA9E,
-        "FB_STORE": 0x140F0F492,
-        "GETGLYPH": 0x140E9D590,
-        "GLYPH_TAIL": 0x140E9D61F,
-        "GLYPH_RET0": 0x140E9D61D,
-        "E85C10_RECURSE": 0x140E9DAA3,
-        "E85C10_RET0": 0x140E9DAB5,
-        "P4_CALL1": 0x140F0E4B1,
-        "P4_CALL2": 0x140F0F39F,
-        "ZH2_RVA": 0x2F25000,
+        "GLYPH_FB": 0x140E9F511,
+        "E85C4E": 0x140E9F99E,
+        "FB_STORE": 0x140F11392,
+        "GETGLYPH": 0x140E9F490,
+        "GLYPH_TAIL": 0x140E9F51F,
+        "GLYPH_RET0": 0x140E9F51D,
+        "E85C10_RECURSE": 0x140E9F9A3,
+        "E85C10_RET0": 0x140E9F9B5,
+        "P4_CALL1": 0x140F103B1,
+        "P4_CALL2": 0x140F1129F,
+        "ZH2_RVA": 0x2F28000,
     },
     "AMS2AVX.exe": {
         "path": os.path.join(ORIG_DIR, "AMS2AVX.exe"),
-        "GLYPH_FB": 0x140E957A1,
-        "E85C4E": 0x140E95C2E,
-        "FB_STORE": 0x140F07422,
-        "GETGLYPH": 0x140E95720,
-        "GLYPH_TAIL": 0x140E957AF,
-        "GLYPH_RET0": 0x140E957AD,
-        "E85C10_RECURSE": 0x140E95C33,
-        "E85C10_RET0": 0x140E95C45,
-        "P4_CALL1": 0x140F06441,
-        "P4_CALL2": 0x140F0732F,
-        "ZH2_RVA": 0x2EF4000,
+        "GLYPH_FB": 0x140E97791,
+        "E85C4E": 0x140E97C1E,
+        "FB_STORE": 0x140F09412,
+        "GETGLYPH": 0x140E97710,
+        "GLYPH_TAIL": 0x140E9779F,
+        "GLYPH_RET0": 0x140E9779D,
+        "E85C10_RECURSE": 0x140E97C23,
+        "E85C10_RET0": 0x140E97C35,
+        "P4_CALL1": 0x140F08431,
+        "P4_CALL2": 0x140F0931F,
+        "ZH2_RVA": 0x2EF6000,
     },
 }
 

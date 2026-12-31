@@ -22,3 +22,6 @@ work/deploy/backup/
 
 *.7z
 *.zip
+
+# 交付用已补丁 exe（大二进制，本地生成并保留，不进 git）
+deliverables/patched_exe/*.exe

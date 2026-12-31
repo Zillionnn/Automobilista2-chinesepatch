@@ -6202,7 +6202,7 @@
     "Game_HelpText_WeatherForecast": "你可以为比赛的特定空位设置天气。",
     "Game_HelpText_StartType": "选择赛事为静态起跑或动态起跑。",
     "Game_HelpText_ManualFormationLap": "选择开启或关闭赛事开始前的手动编队圈。",
-    "Game_HelpText_MandatoryPitstop": "选择开启或关闭赛事中的强制进站。",
+    "Game_HelpText_MandatoryPitstop": "选择是否为你的赛事启用或禁用强制进站。\r\n\r\n启用最少换胎数等额外强制进站规则时，必须在同一次进站内完成所有这些要求，否则将受到处罚。强制进站期间可以完成其他工作，并且允许额外进站，但仍须遵守本场比赛的正常竞赛规则。",
     "Game_HelpText_SessionDuration": "这决定你要设置的比赛小时和分钟数。有效比赛的最短长度为 5 分钟，最长长度为 24 小时。",
     "Game_HelpText_OpponentNumber": "要进行竞赛的 AI 驾驶数。",
     "Game_HelpText_Flags": "此选项可启用或停用比赛中的旗帜。",
@@ -7080,7 +7080,14 @@
     "Game_UI_OpponentAggressionPlayer": "AI 对玩家的攻击性",
     "Game_UI_OpponentAggressionAIP": "AI 攻击性（AI/玩家）",
     "Game_UI_SkillDryWet": "技术（干/湿）",
-    "Game_UI_SkillThrottleBrake": "技术（牵引力/刹车）"
+    "Game_UI_SkillThrottleBrake": "技术（牵引力/刹车）",
+    "Game_MainMenu_MandatoryPitStopSwitchCompound": "强制进站更换轮胎配方",
+    "Game_MainMenu_SwitchCompound": "更换轮胎配方",
+    "Game_HelpText_MandatoryPitstopSwitchCompound": "启用后，强制进站必须更换为另一种干地轮胎配方（若有其他可用配方），才能算作一次有效的强制进站。\r\n \r\n在比赛中使用过任何雨胎或半雨胎后，将不再要求使用多种干地轮胎配方。",
+    "Game_Tyre_VintageS51971Slick": "光头胎",
+    "Game_Tyre_VintageS51971SlickRear": "光头胎",
+    "Game_Tyre_VintageS51971Wet": "雨胎",
+    "Game_Tyre_VintageS51971WetRear": "雨胎"
   },
   "General": {
     "General_GraphicsOptions_Bilinear": "双线性",
@@ -8054,7 +8061,8 @@
     "General_MotorsportPresets_StockUSAGen1": "Stock USA Gen1",
     "General_MotorsportPresets_StockUSAGen2": "Stock USA Gen2",
     "General_MotorsportPresets_StockUSAGen3": "Stock USA Gen3",
-    "General_TrackDetails_Velopark2017STT": "Velopark STT"
+    "General_TrackDetails_Velopark2017STT": "Velopark STT",
+    "General_TrackDetails_LeMans24h1971": "Le Mans 24hr Historic 1971"
   },
   "Pit": {
     "Pit_Engineer_HazardAheadSpeechB1": "黄旗，注意，黄旗",

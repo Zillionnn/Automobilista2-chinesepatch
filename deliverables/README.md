@@ -4,18 +4,18 @@
 > 更新后的地址重定位与全部文档由我完成；汉化译文与工程决策由主人（Administrator）主导。
 
 Automobilista 2 简体中文本地化补丁：**字体渲染修复（中文可正常显示）+ 全量文本汉化**。
-已验证（v1.7.0.25.3541）：中文正常渲染、无 `UNTRANSLATED_`（专有名词按策略保留英文）；
+已验证（v1.7.1.0.3567）：中文正常渲染、无 `UNTRANSLATED_`（专有名词按策略保留英文）；
 另有少量字形因内置中文字体子集缺字仍显示 `*`，见“已知限制”。
 
 ## 适用版本
 
-- 游戏版本：**2026-12-19 小补丁版（v1.7.0.25.3541，buildid 27533203）**
+- 游戏版本：**2026-12-30 大更新版（v1.7.1.0.3567，buildid 27797069）**
 - 原始（未打补丁）文件大小及 SHA256 —— 装之前请确认匹配，不匹配说明游戏又更新了，请不要覆盖：
-  - `AMS2.exe` 43,256,904 字节 · `B273F62A4404…`
-  - `AMS2AVX.exe` 43,051,592 字节 · `D3E7D382F058…`
-  - `Pakfiles\BOOTFLOW.bff` 32,369,041 字节 · `FC5D806B1CCB…`
+  - `AMS2.exe` 43,267,144 字节 · `5943E5BA32B0…`
+  - `AMS2AVX.exe` 43,061,832 字节 · `2677F93F797A…`
+  - `Pakfiles\BOOTFLOW.bff` 32,375,185 字节 · `17C8DA30BCDC…`
   （完整哈希见 `docs/checksums.txt`。⚠ 版本判定请比对 SHA256，不要只比大小；
-  12-19 小补丁的两个新原版 exe 与 12-18 版同大小但哈希不同；BOOTFLOW 未随本次小补丁变更、沿用 12-18 原版/汉化包。旧版 exe 不可用。）
+  12-30 大更新的两个 exe 与 BOOTFLOW.bff 均与上一版大小、哈希不同；旧版 exe 与旧文本包均不可用。）
 - AMS2.exe（非 AVX）与 AMS2AVX.exe（Steam 实际启动的版本）
 - Steam 启动参数：`-novr -lang Chinese-Simple`（必填，否则中文不激活）
 
@@ -28,7 +28,7 @@ deliverables/
 │   ├── AMS2.exe           已打补丁可执行文件（字体渲染修复）
 │   └── AMS2AVX.exe        已打补丁可执行文件
 ├── translated_pak/
-│   └── BOOTFLOW.bff       汉化文本包（11 个文本表、18,331 键，无 UNTRANSLATED）
+│   └── BOOTFLOW.bff       汉化文本包（11 个文本表、18,340 键，无 UNTRANSLATED）
 └── docs/
     ├── addresses.md       技术地址表 + 重新定位方法
     ├── checksums.txt      全部文件 SHA256 + 原始文件大小
@@ -47,29 +47,32 @@ deliverables/
 
 ## 翻译覆盖
 
-包内 BOOTFLOW.bff 的 11 个文本表（共 18,331 键）**中文覆盖 100%、无 `UNTRANSLATED` 占位**：
+包内 BOOTFLOW.bff 的 11 个文本表（共 18,340 键）**中文覆盖 100%、无 `UNTRANSLATED` 占位**：
 
 | 表名 | 总键数 | 覆盖率 |
 |------|--------|--------|
-| Game | 7427 | 100% |
+| Game | 7434 | 100% |
 | Drivers | 4257 | 100% |
 | Pit | 2604 | 100% |
 | Career | 1132 | 100% |
-| General | 973 | 100% |
+| General | 975 | 100% |
 | Platform | 874 | 100% |
 | RAC | 672 | 100% |
 | Online | 160 | 100% |
 | ChatFilter | 103 | 100% |
 | VehicleDetails | 82 | 100% |
 | Presence | 47 | 100% |
-| **合计** | **18,331** | **100%** |
+| **合计** | **18,340** | **100%** |
 
-- 本次更新后清零的原版缺口：**1,516 条**（Game 1113、RAC 228、General 138、Platform 32、Pit 4、Presence 1）。
-- 2026-12-18 版相对 09-18 版：键集合新增 97 个、删除 19 个旧车手键；共同键的英文与内置中文原值无变化。
-  新增键中 70 个为自带原文的专有名词（车手名、Formula Classic Gen5、Istanbul Park GP 等），
-  其余 **27 个**原版本为 `UNTRANSLATED`，已按术语表补译（Game 19：1989 复古 F1 轮胎配方 14 条 + AI 设置 5 条；
-  RAC 8：呼叫拖车 + 赛道抓地力级别/路面属性 7 条）。其余 1,489 条复用既有译文。
-- 2026-12-19 小补丁未改动文本包（`BOOTFLOW.bff` 未被 Steam 替换），11 表 18,331 键与 V4.4.1 完全相同，继续沿用。
+- 本次更新后清零的原版缺口：**1,520 条**（Game 1116、RAC 228、General 139、Platform 32、Pit 4、Presence 1）。
+- 2026-12-30 大更新相对 12-18/19 版（原 18,331 键）：**新增 9 键**（Game +7、General +2），无删除；
+  共同键仅 `Game_HelpText_MandatoryPitstop` 的英文扩写，其译文已同步重写。
+  - Game 新增：3 条缺译键补译——`强制进站更换轮胎配方`、`更换轮胎配方`、新规则完整帮助文本；
+    4 条 1971 S5 轮胎（`Game_Tyre_VintageS51971Slick/SlickRear/Wet/WetRear`）原版带中文，
+    按术语表覆写 Slick 为「光头胎」（原版为「热熔胎」）、Wet 为「雨胎」。
+  - General 新增 2 键：`Le Mans 24hr Historic 1971`（按专有名词保留原名）、`S5`（原版自带）。
+- 历史：2026-12-18 版新增 97 键、删 19 个旧车手键，其中 70 条自带原文、27 条补译（Game 19、RAC 8）；
+  2026-12-19 小补丁未替换 `BOOTFLOW.bff`，文本包沿用至本次大更新才被替换。
 - 其余表（Credits 305、SetupEngineer 161、Splash 14）游戏原版自带完整中文，本包不含
   （Credits 位于 `MenuSetup.bff`，无缺口，无需替换）。
 
@@ -102,7 +105,16 @@ Steam 库 → 右键游戏 → 属性 → 已安装文件 → **验证游戏文�
 
 ## 版本记录
 
-- **V4.5（当前，2026-12-19 小补丁后，v1.7.0.25.3541，buildid 27533203）**：
+- **V4.6（当前，2026-12-30 大更新后，v1.7.1.0.3567，buildid 27797069）**：
+  大更新同时替换两个 exe 与 `BOOTFLOW.bff`。原版 exe 新哈希：AMS2.exe `5943E5BA32B0…`、
+  AMS2AVX.exe `2677F93F797A…`；`relocate_v4.py` 测得相对 12-19 原版**整体平移**：
+  AMS2.exe **+0x1F00**、AMS2AVX.exe **+0x1FF0**（glyph/fb-store 两区一致），GetGlyph/E85C10 窗口、
+  三处钩子原字节、P4 两处调用点（新 thunk AMS2 `0x141B93E64` / AVX `0x141B5E884`）全部校验通过；
+  `.zh2` RVA 更新为 AMS2 0x2F28000 / AVX 0x2EF6000。补丁后 exe 为 43,269,632 / 43,064,320 字节。
+  文本重新解包：11 表 18,340 键（新增 9 键、原版缺口 1,520 条），补入/覆写按上节，回包 BOOTFLOW.bff 为
+  31,186,523 字节、SHA256 `A462CB981A37…`，全量自检 0 UNTRANSLATED、其他语种未变。
+  实测游戏 V1.7.1.0.3567.AVX：正常启动，5 个钩子命中、3 个中文字体槽位捕获，中文设置页显示正常。
+- **V4.5（2026-12-19 小补丁后，v1.7.0.25.3541，buildid 27533203）**：
   小补丁把两个 exe 换回新原版（新原版 SHA256：AMS2.exe `B273F62A4404…`、AMS2AVX.exe `D3E7D382F058…`），
   但字体相关代码地址与 12-18 版完全一致——`relocate_v4.py` 测得 glyph / fb-store 两区差值均为 0，
   GetGlyph / E85C10 48 字节窗口、三处钩子原字节、P4 两处 strcmp 调用点全部校验通过，`.zh2` RVA 也不变

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """Runtime verification for the V4 static patch (run while the game is up).
 
-适用版本：2026-12-19 小补丁版（v1.7.0.25.3541）；字体补丁地址与 2026-12-18（v1.7.0.24.3539）相同
-  AMS2.exe     原始 43,256,904 → 补丁后 43,259,392
-  AMS2AVX.exe  原始 43,051,592 → 补丁后 43,054,080
-（非统一平移：相对 09-12 版 glyph 区 +0x126D0/+0x12840，fb 区 +0x6AA0/+0x6BA0）
+适用版本：2026-12-30 大更新 v1.7.1.0.3567
+  AMS2.exe     原始 43,267,144 → 补丁后 43,269,632
+  AMS2AVX.exe  原始 43,061,832 → 补丁后 43,064,320
+（相对 12-19 原版整体平移：AMS2 +0x1F00、AVX +0x1FF0；.zh2 RVA 0x2F28000 / 0x2EF6000）
 
 Checks:
   1. hooks live in memory (glyph-fb / E85C4E / fb-store / P4 sites + .zh2 code)
@@ -24,19 +24,19 @@ k32 = ctypes.windll.kernel32
 PROFILES = {
     "ams2": {
         "process": "ams2.exe",
-        "slots": 0x142F25300,          # .zh2 (RVA 0x2F25000) + 0x300
-        "hooks": ((0x140E9D611, 5, "glyph-fb"), (0x140E9DA9E, 5, "E85C4E"),
-                  (0x140F0F492, 7, "fb-store"),
-                  (0x140F0E4B1, 5, "p4-cache"), (0x140F0F39F, 5, "p4-slot")),
+        "slots": 0x142F28300,          # .zh2 (RVA 0x2F28000) + 0x300
+        "hooks": ((0x140E9F511, 5, "glyph-fb"), (0x140E9F99E, 5, "E85C4E"),
+                  (0x140F11392, 7, "fb-store"),
+                  (0x140F103B1, 5, "p4-cache"), (0x140F1129F, 5, "p4-slot")),
         "base_va": None,
         "count_va": None,
     },
     "avx": {
         "process": "ams2avx.exe",
-        "slots": 0x142EF4300,          # .zh2 (RVA 0x2EF4000) + 0x300
-        "hooks": ((0x140E957A1, 5, "glyph-fb"), (0x140E95C2E, 5, "E85C4E"),
-                  (0x140F07422, 7, "fb-store"),
-                  (0x140F06441, 5, "p4-cache"), (0x140F0732F, 5, "p4-slot")),
+        "slots": 0x142EF6300,          # .zh2 (RVA 0x2EF6000) + 0x300
+        "hooks": ((0x140E97791, 5, "glyph-fb"), (0x140E97C1E, 5, "E85C4E"),
+                  (0x140F09412, 7, "fb-store"),
+                  (0x140F08431, 5, "p4-cache"), (0x140F0931F, 5, "p4-slot")),
         "base_va": None,
         "count_va": None,
     },
